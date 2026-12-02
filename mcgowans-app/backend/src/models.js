@@ -92,10 +92,16 @@ const subscriberSchema = new Schema({
 export const Subscriber = model("Subscriber", subscriberSchema);
 
 /* ---------- Connection ---------- */
-export async function connectDB() {
+let connecting = null;
+/** Connect once and reuse the connection (important on serverless, where the module stays warm between requests). */
+export function connectDB() {
+  if (connecting) return connecting;
   const uri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/mcgowans";
   mongoose.set("strictQuery", true);
-  await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000 });
-  await Promise.all([User, Property, Post, Enquiry, Subscriber].map((m) => m.syncIndexes()));
-  return mongoose.connection;
+  connecting = (async () => {
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000, maxPoolSize: 10 });
+    await Promise.all([User, Property, Post, Enquiry, Subscriber].map((m) => m.createIndexes()));
+    return mongoose.connection;
+  })().catch((e) => { connecting = null; throw e; });
+  return connecting;
 }

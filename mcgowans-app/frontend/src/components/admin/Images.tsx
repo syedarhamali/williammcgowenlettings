@@ -42,7 +42,7 @@ export function ImageList({ value, onChange }: { value: string[]; onChange: (v: 
         onClick={() => input.current?.click()} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && input.current?.click()}
         onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}>
-        {busy ? "Uploading…" : <span>+ Add photos<br /><small>Drop or click · JPG, PNG, WebP</small></span>}
+        {busy ? "Uploading…" : <span>+ Add photos<br /><small>Drop or click · JPG, PNG, WebP · max 4 MB</small></span>}
       </div>
       <input ref={input} type="file" accept="image/*" multiple hidden onChange={(e) => add(e.target.files)} />
     </div>

@@ -2,10 +2,11 @@
 import "server-only";
 import type { Post, PostDetail, Property, PropertyDetail } from "./types";
 
-const BASE = process.env.BACKEND_URL || "http://localhost:4000";
+// Read at request time: on Vercel, BACKEND_URL is injected at runtime by the service binding.
+const base = () => process.env.BACKEND_URL || "http://localhost:4000";
 
 async function get<T>(path: string): Promise<T | null> {
-  const res = await fetch(BASE + path, { cache: "no-store" });
+  const res = await fetch(base() + path, { cache: "no-store" });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`API ${path} → ${res.status}`);
   return res.json() as Promise<T>;

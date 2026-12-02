@@ -6,10 +6,16 @@ import path from "node:path";
 import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
 import { connectDB, User, Property, Post } from "../src/models.js";
-import { ROOT, UPLOAD_DIR } from "../src/paths.js";
+import { put } from "@vercel/blob";
+import { ROOT, UPLOAD_DIR, USE_BLOB } from "../src/paths.js";
 
-const img = (f) => {
+/** Copy a seed photo to local uploads, or to Vercel Blob when BLOB_READ_WRITE_TOKEN is set. */
+const img = async (f) => {
   const src = path.join(ROOT, "seed-images", f);
+  if (USE_BLOB) {
+    const { url } = await put(`seed/${f}`, fs.readFileSync(src), { access: "public", contentType: "image/jpeg", addRandomSuffix: false, allowOverwrite: true });
+    return url;
+  }
   const dest = path.join(UPLOAD_DIR, f);
   if (fs.existsSync(src) && !fs.existsSync(dest)) fs.copyFileSync(src, dest);
   return `/uploads/${f}`;
@@ -134,7 +140,7 @@ async function main() {
 
   for (const [i, p] of PROPS.entries()) {
     if (await Property.exists({ slug: p.slug })) continue;
-    await Property.create({ ...p, published: true, sortOrder: i, images: p.images.map(img), description: p.description.join("\n\n") });
+    await Property.create({ ...p, published: true, sortOrder: i, images: await Promise.all(p.images.map(img)), description: p.description.join("\n\n") });
   }
 
   for (const [i, p] of POSTS.entries()) {

@@ -25,10 +25,15 @@ export async function api<T = unknown>(path: string, opts: { method?: string; bo
   return data as T;
 }
 
+/** Upload images one per request (Vercel caps request bodies at 4.5 MB). */
 export async function uploadImages(files: FileList | File[]): Promise<string[]> {
-  const fd = new FormData();
-  Array.from(files).forEach((f) => fd.append("files", f));
-  const { urls } = await api<{ urls: string[] }>("/admin/uploads", { body: fd });
+  const urls: string[] = [];
+  for (const f of Array.from(files)) {
+    if (f.size > 4 * 1024 * 1024) throw new ApiError(400, `"${f.name}" is larger than 4 MB — please resize it first.`);
+    const fd = new FormData();
+    fd.append("files", f);
+    urls.push(...(await api<{ urls: string[] }>("/admin/uploads", { body: fd })).urls);
+  }
   return urls;
 }
 

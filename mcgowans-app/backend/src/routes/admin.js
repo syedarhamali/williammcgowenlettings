@@ -6,7 +6,8 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { User, Property, Post, Enquiry, Subscriber } from "../models.js";
 import { ah, requireAuth, HttpError, uniqueSlug, isEmail, oid, cleanProperty, cleanPost } from "../lib.js";
-import { UPLOAD_DIR } from "../paths.js";
+import { put } from "@vercel/blob";
+import { UPLOAD_DIR, USE_BLOB } from "../paths.js";
 
 const r = Router();
 r.use(requireAuth);
@@ -180,21 +181,27 @@ r.post("/password", ah(async (req, res) => {
 }));
 
 /* ---------- Image uploads ---------- */
+// Local dev: saved to backend/uploads. Production (BLOB_READ_WRITE_TOKEN set): Vercel Blob.
+// Vercel limits request bodies to 4.5 MB, so the admin uploads one photo per request.
 const ALLOWED = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif", "image/avif": ".avif" };
+const fileName = (file) => {
+  const base = path.parse(file.originalname).name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40) || "image";
+  return `${base}-${crypto.randomBytes(4).toString("hex")}${ALLOWED[file.mimetype]}`;
+};
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: UPLOAD_DIR,
-    filename: (_req, file, cb) => {
-      const base = path.parse(file.originalname).name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40) || "image";
-      cb(null, `${base}-${crypto.randomBytes(4).toString("hex")}${ALLOWED[file.mimetype]}`);
-    },
-  }),
-  limits: { fileSize: 8 * 1024 * 1024, files: 20 },
+  storage: USE_BLOB
+    ? multer.memoryStorage()
+    : multer.diskStorage({ destination: UPLOAD_DIR, filename: (_req, file, cb) => cb(null, fileName(file)) }),
+  limits: { fileSize: 4 * 1024 * 1024, files: 20 },
   fileFilter: (_req, file, cb) => cb(ALLOWED[file.mimetype] ? null : new HttpError(400, "Only JPG, PNG, WebP, GIF or AVIF images"), !!ALLOWED[file.mimetype]),
 });
 
-r.post("/uploads", upload.array("files", 20), (req, res) => {
-  res.status(201).json({ urls: (req.files || []).map((f) => `/uploads/${f.filename}`) });
-});
+r.post("/uploads", upload.array("files", 20), ah(async (req, res) => {
+  const files = req.files || [];
+  if (!USE_BLOB) return res.status(201).json({ urls: files.map((f) => `/uploads/${f.filename}`) });
+  const urls = await Promise.all(files.map(async (f) =>
+    (await put(`uploads/${fileName(f)}`, f.buffer, { access: "public", contentType: f.mimetype })).url));
+  res.status(201).json({ urls });
+}));
 
 export default r;
