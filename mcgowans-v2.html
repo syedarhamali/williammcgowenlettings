@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>McGowans — NW London Homes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#efebe3; --paper:#f8f6f1; --ink:#0d0d0c; --ink-2:#4a4844; --line:#0d0d0c;
+  --hot:#ff5a1f; --lilac:#cfc6ff; --mint:#c8f0d8; --butter:#ffe27a;
+  --r:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.mono{font-family:"DM Mono",monospace;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.wrap{padding:0 32px;max-width:1440px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:10px 20px;font-weight:600;transition:.2s;background:transparent;cursor:pointer;font-family:inherit;font-size:1rem;color:inherit}
+.pill:hover{background:var(--ink);color:var(--bone)}
+.pill.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+.pill.hot:hover{background:var(--ink);border-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--hot);display:inline-block}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:40;background:var(--bone);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{font-weight:800;font-size:1.5rem;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.brand i{width:14px;height:14px;background:var(--hot);border-radius:50%;display:inline-block}
+.nav{display:flex;gap:6px}
+.nav a{padding:8px 16px;border-radius:999px;font-weight:500;white-space:nowrap}
+.pill{white-space:nowrap}
+.hero{overflow:hidden}
+@media (max-width:1240px){.open-now{display:none!important}}
+.nav a:hover{background:var(--ink);color:var(--bone)}
+.open-now{display:flex;align-items:center;gap:8px}
+.open-now .dot{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,90,31,.2)}}
+.burger{display:none}
+
+/* Hero */
+.hero{padding:56px 0 0}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+.hero h1{font-size:clamp(3.4rem,11.5vw,11rem);font-weight:800;line-height:.86;letter-spacing:-.06em;text-transform:none}
+.hero h1 .swap{display:inline-block;color:var(--hot);min-width:3ch}
+.hero h1 .outline{-webkit-text-stroke:2px var(--ink);color:transparent}
+.hero-side{max-width:340px;display:flex;flex-direction:column;gap:20px;padding-top:12px}
+.hero-side p{font-size:1.15rem;line-height:1.45;color:var(--ink-2)}
+.hero-side .row{display:flex;gap:10px;flex-wrap:wrap}
+
+.bento{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px;margin-top:40px}
+.tile{border-radius:var(--r);overflow:hidden;position:relative;border:1.5px solid var(--ink)}
+.tile.big{grid-row:span 2}
+.tile .lbl{position:absolute;left:16px;top:16px;background:var(--bone);border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px}
+.tile.stat{padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.tile.stat b{font-size:5.4rem;font-weight:800;letter-spacing:-.06em;line-height:.9}
+.tile.stat span{font-size:1.1rem;font-weight:500;max-width:200px;line-height:1.25}
+.lilac{background:var(--lilac)} .mint{background:var(--mint)} .butter{background:var(--butter)} .hotbg{background:var(--hot);color:#fff}
+.tile.call{display:flex;flex-direction:column;justify-content:space-between;padding:26px}
+.tile.call h3{font-size:2rem;line-height:1;letter-spacing:-.03em}
+.tile.call a{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center}
+.arrow{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:1.4rem;transition:.3s}
+.tile.call:hover .arrow{transform:rotate(-45deg)}
+
+/* Marquee */
+.marquee{margin-top:56px;background:var(--ink);color:var(--bone);overflow:hidden;padding:20px 0;transform:rotate(-1.2deg);width:104%;margin-left:-2%}
+.track{display:flex;gap:48px;width:max-content;animation:scroll 32s linear infinite;font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
+.track span{display:flex;align-items:center;gap:48px}
+.track span::after{content:"✺";color:var(--hot)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+section{padding:120px 0}
+.sec-title{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-bottom:56px;align-items:start}
+.sec-title h2{font-size:clamp(2.4rem,6vw,5.2rem);font-weight:800;letter-spacing:-.05em;line-height:.92}
+.sec-title .mono{padding-top:14px}
+
+/* Listings - horizontal */
+.list-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs .pill.on{background:var(--ink);color:var(--bone)}
+.ctrl{display:flex;gap:8px}
+.ctrl button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:1.3rem;cursor:pointer}
+.ctrl button:hover{background:var(--ink);color:var(--bone)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 32px 20px;scrollbar-width:none;max-width:1440px;margin:0 auto}
+.rail::-webkit-scrollbar{display:none}
+.home{flex:0 0 380px;scroll-snap-align:start;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;transition:.3s}
+.home:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:8px 8px 0 var(--ink)}
+.home .ph{height:260px;position:relative;border-bottom:1.5px solid var(--ink)}
+.home .ph .kind{position:absolute;top:14px;left:14px;background:var(--bone);border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px}
+.home .ph .pc{position:absolute;top:14px;right:14px;background:var(--hot);color:#fff;border-radius:999px;padding:5px 12px;font-weight:600}
+.home .body{padding:22px}
+.home h3{font-size:1.5rem;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+.home .foot{display:flex;justify-content:space-between;align-items:flex-end}
+.home .price{font-size:1.9rem;font-weight:800;letter-spacing:-.04em}
+.home .price small{font-size:.9rem;font-weight:500;color:var(--ink-2)}
+.home .spec{text-align:right;color:var(--ink-2)}
+
+/* Services as big rows */
+.svc{border-top:1.5px solid var(--ink)}
+.svc-row{display:grid;grid-template-columns:120px 1fr 1fr 80px;gap:24px;align-items:center;padding:36px 0;border-bottom:1.5px solid var(--ink);cursor:default;position:relative;transition:.35s}
+.svc-row h3{font-size:clamp(2rem,4.4vw,3.8rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.svc-row p{color:var(--ink-2);font-size:1.1rem;line-height:1.45;max-width:420px}
+.svc-row .go{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:1.5rem;transition:.35s}
+.svc-row:hover{padding-left:24px;background:var(--butter)}
+.svc-row:nth-child(2):hover{background:var(--mint)}
+.svc-row:nth-child(3):hover{background:var(--lilac)}
+.svc-row:hover .go{background:var(--ink);color:var(--bone);transform:rotate(-45deg)}
+
+/* Why - sticker grid */
+.why{background:var(--ink);color:var(--bone);border-radius:48px;margin:0 14px}
+.why .sec-title h2 em{font-style:normal;color:var(--hot)}
+.why-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.card{border-radius:var(--r);padding:30px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:260px;transition:.3s}
+.card:hover{transform:rotate(-1.5deg) scale(1.02)}
+.card:nth-child(1){grid-column:span 3;background:var(--hot);color:#fff}
+.card:nth-child(2){grid-column:span 3;background:var(--lilac)}
+.card:nth-child(3){grid-column:span 2;background:var(--mint)}
+.card:nth-child(4){grid-column:span 2;background:var(--butter)}
+.card:nth-child(5){grid-column:span 2;background:var(--bone)}
+.card h3{font-size:2rem;letter-spacing:-.04em;line-height:1}
+.card p{font-size:1.05rem;line-height:1.4;opacity:.85}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.step{padding:34px 28px 40px;border-right:1.5px solid var(--ink);background:var(--paper);transition:.3s}
+.step:last-child{border-right:0}
+.step:hover{background:var(--ink);color:var(--bone)}
+.step b{font-size:4.5rem;font-weight:800;letter-spacing:-.06em;display:block;line-height:1;margin-bottom:60px;color:var(--hot)}
+.step h3{font-size:1.7rem;letter-spacing:-.03em;margin-bottom:8px}
+.step p{line-height:1.45;opacity:.75}
+
+/* Portfolio list with hover reveal */
+.port a{display:grid;grid-template-columns:60px 1.4fr 1fr 160px;gap:20px;align-items:center;padding:26px 0;border-bottom:1.5px solid var(--ink);transition:.3s}
+.port{border-top:1.5px solid var(--ink)}
+.port a:hover{color:var(--hot)}
+.port h3{font-size:clamp(1.4rem,2.6vw,2.2rem);letter-spacing:-.04em;line-height:1.05}
+.port p{color:var(--ink-2);line-height:1.4}
+.port .mono{text-align:right}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.big-call{background:var(--hot);color:#fff;border-radius:var(--r);padding:44px;display:flex;flex-direction:column;justify-content:space-between;gap:60px;min-height:520px}
+.big-call h2{font-size:clamp(2.6rem,6vw,5.6rem);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.big-call .num{font-size:clamp(2rem,5vw,4.2rem);font-weight:800;letter-spacing:-.04em;border-bottom:3px solid #fff;display:inline-block}
+.big-call .info{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:1.05rem;line-height:1.4}
+.big-call .info .mono{opacity:.75;display:block;margin-bottom:4px}
+form{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:40px;display:flex;flex-direction:column;gap:22px}
+form h3{font-size:2rem;letter-spacing:-.04em}
+.who{display:flex;gap:8px;flex-wrap:wrap}
+.who input{display:none}
+.who label{border:1.5px solid var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:500}
+.who input:checked+label{background:var(--ink);color:var(--bone)}
+.fld{border:0;border-bottom:1.5px solid var(--ink);background:none;padding:12px 0;font:inherit;font-size:1.15rem;outline:none;color:var(--ink);width:100%}
+.fld:focus{border-color:var(--hot)}
+textarea.fld{resize:none;min-height:80px}
+form .pill{align-self:flex-start;padding:16px 30px;font-size:1.05rem}
+.sent{display:none;color:var(--hot);font-weight:600}
+
+/* Footer */
+footer{margin-top:120px;background:var(--ink);color:var(--bone);padding:70px 0 0;overflow:hidden}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.f-grid p{opacity:.6;line-height:1.5;max-width:320px}
+.f-grid h4{margin-bottom:16px;color:var(--hot)}
+.f-grid ul{list-style:none;display:grid;gap:8px;opacity:.85}
+.f-grid a:hover{color:var(--hot)}
+.wordmark{font-size:19.5vw;font-weight:800;letter-spacing:-.07em;line-height:.75;margin-top:60px;white-space:nowrap;text-align:center;color:var(--bone)}
+.wordmark span{color:var(--hot)}
+.legal{display:flex;justify-content:space-between;padding:24px 0;border-top:1px solid rgba(255,255,255,.15);margin-top:40px;opacity:.6;flex-wrap:wrap;gap:10px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .nav,.open-now{display:none}
+  .burger{display:inline-flex}
+  .nav.show{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bone);border-bottom:1.5px solid var(--ink);padding:12px 20px 20px}
+  .nav.show a{font-size:1.6rem;font-weight:800;padding:10px 0;border-radius:0}
+  .nav.show a:hover{background:none;color:var(--hot)}
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .tile.big{grid-column:span 2;grid-row:auto;height:320px}
+  .tile{min-height:220px}
+  .sec-title{grid-template-columns:1fr;gap:10px}
+  .svc-row{grid-template-columns:60px 1fr 64px}
+  .svc-row p{grid-column:2/3}
+  .svc-row .go{grid-row:1;grid-column:3}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .card:nth-child(n){grid-column:span 1}
+  .card:nth-child(1){grid-column:span 2}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(-n+2){border-bottom:1.5px solid var(--ink)}
+  .contact{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .port a{grid-template-columns:40px 1fr;row-gap:6px}
+  .port p,.port .mono{grid-column:2;text-align:left}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  #callTop{display:none}
+  .rail{padding:4px 16px 20px}
+  .hero{padding-top:36px}
+  .hero h1 .outline{-webkit-text-stroke:1.5px var(--ink)}
+  .tile.stat b{font-size:3.6rem}
+  .tile.call h3{font-size:1.5rem}
+  .tile.call a{font-size:1.2rem}
+  .bento{gap:10px}
+  .tile{min-height:190px}
+  .tile.stat,.tile.call{padding:18px}
+  .home{flex-basis:84%}
+  section{padding:80px 0}
+  .why{margin:0 8px;border-radius:32px}
+  .why-grid{grid-template-columns:1fr}
+  .card:nth-child(n){grid-column:auto;min-height:200px}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1.5px solid var(--ink)}
+  .step:last-child{border-bottom:0}
+  .step b{margin-bottom:24px}
+  .svc-row{grid-template-columns:1fr 56px;gap:12px}
+  .svc-row .mono{display:none}
+  .svc-row p{grid-column:1/-1}
+  .svc-row .go{grid-column:2;width:56px;height:56px}
+  .svc-row:hover{padding-left:0}
+  .big-call,form{padding:26px}
+  .big-call{min-height:auto}
+  .big-call .info{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .track{font-size:1.5rem}
+  .ctrl{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="brand"><i></i>McGowans</a>
+    <nav class="nav" id="nav">
+      <a href="#homes">Homes</a><a href="#services">Services</a><a href="#why">Why us</a><a href="#group">The group</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="open-now mono"><span class="dot"></span>Maintenance line open 24/7</div>
+    <a href="tel:02084500845" class="pill hot" id="callTop">Call us</a>
+    <button class="pill burger" id="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="mono">( Family-run letting agency · est. 30+ yrs )</span>
+      <span class="mono">300 Neasden Lane, NW10</span>
+    </div>
+    <h1 class="rv">Your next<br>home in <span class="swap" id="swap">NW10</span><br><span class="outline">is right here.</span></h1>
+
+    <div class="bento">
+      <div class="tile big rv"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80" alt="Modern home exterior"><span class="lbl mono">Featured · Family homes</span></div>
+      <div class="tile stat lilac rv"><span class="mono">Since the early 90s</span><div><b>30+</b><span>years letting homes in North West London</span></div></div>
+      <div class="tile rv"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=900&q=80" alt="Living room"><span class="lbl mono">Rooms · Flats · Houses</span></div>
+      <div class="tile stat mint rv"><span class="mono">In-house team</span><div><b>24h</b><span>maintenance — we fix it ourselves</span></div></div>
+      <a href="tel:02084500845" class="tile call hotbg rv"><span class="mono">Talk to a real person</span><h3>Helping you find a home with purpose.</h3><span style="display:flex;justify-content:space-between;align-items:center;font-size:1.5rem;font-weight:800;letter-spacing:-.02em">0208 450 0845 <span class="arrow">→</span></span></a>
+    </div>
+  </div>
+
+  <div class="marquee"><div class="track">
+    <span>NW10 Neasden</span><span>NW2 Cricklewood</span><span>Willesden</span><span>Dollis Hill</span><span>Harlesden</span><span>Kingsbury</span>
+    <span>NW10 Neasden</span><span>NW2 Cricklewood</span><span>Willesden</span><span>Dollis Hill</span><span>Harlesden</span><span>Kingsbury</span>
+  </div></div>
+</section>
+
+<section id="homes">
+  <div class="wrap">
+    <div class="sec-title rv"><span class="mono">01 — Available now</span><h2>Handpicked homes,<br>checked by us.</h2></div>
+    <div class="list-head">
+      <div class="tabs" id="tabs">
+        <button class="pill on" data-f="all">All homes</button>
+        <button class="pill" data-f="room">Rooms</button>
+        <button class="pill" data-f="flat">Flats & studios</button>
+        <button class="pill" data-f="house">Houses</button>
+      </div>
+      <div class="ctrl"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+    </div>
+  </div>
+  <div class="rail" id="rail">
+    <article class="home" data-t="flat"><div class="ph"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900&q=80" alt=""><span class="mono kind">Flat</span><span class="pc mono">NW10</span></div><div class="body"><h3>Two-bed garden flat off Neasden Lane</h3><div class="foot"><div class="price">£1,650<small> pcm</small></div><div class="spec mono">2 bed · 1 bath<br>Garden</div></div></div></article>
+    <article class="home" data-t="room"><div class="ph"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=900&q=80" alt=""><span class="mono kind">Room</span><span class="pc mono">NW10</span></div><div class="body"><h3>Double room, bills included, Willesden</h3><div class="foot"><div class="price">£750<small> pcm</small></div><div class="spec mono">Furnished<br>Shared bath</div></div></div></article>
+    <article class="home" data-t="house"><div class="ph"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900&q=80" alt=""><span class="mono kind">House</span><span class="pc mono">NW2</span></div><div class="body"><h3>Three-bed family home in Cricklewood</h3><div class="foot"><div class="price">£2,450<small> pcm</small></div><div class="spec mono">3 bed · 2 bath<br>Parking</div></div></div></article>
+    <article class="home" data-t="flat"><div class="ph"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900&q=80" alt=""><span class="mono kind">Studio</span><span class="pc mono">NW2</span></div><div class="body"><h3>Bright studio near Dollis Hill station</h3><div class="foot"><div class="price">£1,150<small> pcm</small></div><div class="spec mono">Studio<br>Furnished</div></div></div></article>
+    <article class="home" data-t="room"><div class="ph"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900&q=80" alt=""><span class="mono kind">Room</span><span class="pc mono">NW10</span></div><div class="body"><h3>En-suite room in Harlesden house share</h3><div class="foot"><div class="price">£820<small> pcm</small></div><div class="spec mono">En-suite<br>Bills incl.</div></div></div></article>
+    <article class="home" data-t="house"><div class="ph"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80" alt=""><span class="mono kind">House</span><span class="pc mono">NW9</span></div><div class="body"><h3>Four-bed semi with garden, Kingsbury</h3><div class="foot"><div class="price">£2,900<small> pcm</small></div><div class="spec mono">4 bed · 2 bath<br>Garden</div></div></div></article>
+  </div>
+</section>
+
+<section id="services" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-title rv"><span class="mono">02 — What we do</span><h2>One team.<br>Every part of renting.</h2></div>
+    <div class="svc">
+      <div class="svc-row rv"><span class="mono">( A )</span><h3>In-house maintenance</h3><p>Our own repair team and a 24-hour phone line. No chasing contractors, no waiting weeks.</p><span class="go">→</span></div>
+      <div class="svc-row rv"><span class="mono">( B )</span><h3>Residential lettings</h3><p>Rooms, studios, flats and family homes across NW10, NW2 and nearby — each inspected by us.</p><span class="go">→</span></div>
+      <div class="svc-row rv"><span class="mono">( C )</span><h3>Local housing</h3><p>Working hand in hand with local councils and housing associations to place tenants well.</p><span class="go">→</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="why">
+  <div class="wrap">
+    <div class="sec-title rv"><span class="mono" style="color:var(--hot)">03 — Why McGowans</span><h2>Not a chain.<br><em>A family.</em></h2></div>
+    <div class="why-grid">
+      <div class="card rv"><span class="mono">01</span><div><h3>Local expertise</h3><p>Three decades on the same streets. We know the rents, the transport and the neighbours.</p></div></div>
+      <div class="card rv"><span class="mono">02</span><div><h3>Carefully selected homes</h3><p>If we wouldn't live there, we don't list it.</p></div></div>
+      <div class="card rv"><span class="mono">03</span><div><h3>Personal service</h3><p>Same faces from first call to move-in.</p></div></div>
+      <div class="card rv"><span class="mono">04</span><div><h3>Fast lettings</h3><p>Simple process, quick decisions.</p></div></div>
+      <div class="card rv"><span class="mono">05</span><div><h3>Trusted by both sides</h3><p>NRLA members, partnered with councils.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-title rv"><span class="mono">04 — How it works</span><h2>Enquiry to keys<br>in four steps.</h2></div>
+    <div class="steps rv">
+      <div class="step"><b>01</b><h3>Say hello</h3><p>Call, email or fill in the form. We reply the same working day.</p></div>
+      <div class="step"><b>02</b><h3>Come and see</h3><p>Book a viewing that fits your schedule.</p></div>
+      <div class="step"><b>03</b><h3>Lock it in</h3><p>Quick referencing and clear paperwork, no surprises.</p></div>
+      <div class="step"><b>04</b><h3>Move in</h3><p>Keys in hand — plus 24/7 support for as long as you stay.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="group" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-title rv"><span class="mono">05 — The group</span><h2>Four companies,<br>one front door.</h2></div>
+    <div class="port">
+      <a class="rv"><span class="mono">01</span><h3>JWM HMO Holdings LLP</h3><p>Multiple-occupancy homes for social housing and private renters.</p><span class="mono">~40 properties</span></a>
+      <a class="rv"><span class="mono">02</span><h3>WMJH Ltd</h3><p>Leasehold and freehold tenanted dwellings, still growing.</p><span class="mono">~10 dwellings</span></a>
+      <a class="rv"><span class="mono">03</span><h3>O'Dea Properties</h3><p>A cluster of dwellings managed by our lettings team.</p><span class="mono">Managed</span></a>
+      <a class="rv"><span class="mono">04</span><h3>William McGowan Property Investments LLP</h3><p>Mixed residential and commercial — retail to hospitality.</p><span class="mono">Mixed use</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap contact">
+    <div class="big-call rv">
+      <div><span class="mono">06 — Get in touch</span><h2 style="margin-top:20px">Let's find<br>your place.</h2></div>
+      <div>
+        <a href="tel:02084500845" class="num">0208 450 0845</a>
+        <div class="info" style="margin-top:34px">
+          <div><span class="mono">Email</span><a href="mailto:info@williammcgowanlettings.com" style="word-break:break-all">info@williammcgowanlettings.com</a></div>
+          <div><span class="mono">Visit</span>300 Neasden Lane<br>London NW10 0AD</div>
+        </div>
+      </div>
+    </div>
+    <form id="form" class="rv">
+      <h3>Drop us a line</h3>
+      <div><span class="mono" style="display:block;margin-bottom:10px">I'm a…</span>
+        <div class="who">
+          <input type="radio" name="w" id="w1" checked><label for="w1">Renter</label>
+          <input type="radio" name="w" id="w2"><label for="w2">Landlord</label>
+          <input type="radio" name="w" id="w3"><label for="w3">Council / HA</label>
+          <input type="radio" name="w" id="w4"><label for="w4">Tenant – repair</label>
+        </div>
+      </div>
+      <input class="fld" placeholder="Your name" required>
+      <input class="fld" type="email" placeholder="Email address" required>
+      <input class="fld" placeholder="Phone (optional)">
+      <textarea class="fld" placeholder="What are you looking for?"></textarea>
+      <button class="pill hot" type="submit">Send it →</button>
+      <p class="sent" id="sent">Thanks! (Prototype — nothing was actually sent.)</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><a href="#" class="brand" style="margin-bottom:14px"><i></i>McGowans</a><p>Family-run letting agency helping North West London find a home with purpose.</p></div>
+      <div><h4 class="mono">Explore</h4><ul><li><a href="#homes">Homes</a></li><li><a href="#services">Services</a></li><li><a href="#group">The group</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4 class="mono">Areas</h4><ul><li>NW10</li><li>NW2</li><li>Willesden</li><li>Cricklewood</li></ul></div>
+      <div><h4 class="mono">Social</h4><ul><li><a href="#">Facebook</a></li><li><a href="tel:02084500845">0208 450 0845</a></li></ul></div>
+    </div>
+    <div class="legal mono"><span>© 2026 McGowans</span><span><a href="#">Privacy</a> · <a href="#">Terms</a></span></div>
+  </div>
+  <div class="wordmark">McGowans<span>.</span></div>
+</footer>
+
+<script>
+// rotating postcode
+const areas=["NW10","NW2","NW9","NW6"];let ai=0;const sw=document.getElementById('swap');
+setInterval(()=>{ai=(ai+1)%areas.length;sw.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-30%)'}],{duration:220}).onfinish=()=>{sw.textContent=areas[ai];sw.animate([{opacity:0,transform:'translateY(30%)'},{opacity:1,transform:'translateY(0)'}],{duration:260})}},2200);
+
+// menu
+const nav=document.getElementById('nav');
+document.getElementById('burger').onclick=()=>nav.classList.toggle('show');
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('show'));
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+
+// rail
+const rail=document.getElementById('rail');
+document.getElementById('next').onclick=()=>rail.scrollBy({left:400,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>rail.scrollBy({left:-400,behavior:'smooth'});
+document.getElementById('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('.pill');if(!b)return;
+  document.querySelectorAll('#tabs .pill').forEach(p=>p.classList.toggle('on',p===b));
+  rail.querySelectorAll('.home').forEach(h=>h.style.display=(b.dataset.f==='all'||h.dataset.t===b.dataset.f)?'':'none');
+  rail.scrollTo({left:0});
+});
+
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block'});
+</script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>McGowans Lettings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14231c; --ink-2:#3c4b43; --muted:#6b7a71;
+  --forest:#1f3d2f; --forest-2:#2b5440; --brass:#c08a3e; --brass-soft:#f3e6d2;
+  --cream:#f7f3ec; --paper:#ffffff; --line:#e4ddd0;
+  --radius:18px; --max:1200px;
+  --shadow:0 20px 50px -24px rgba(20,35,28,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.25s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--brass);color:#fff}
+.btn-primary:hover{background:#a9752f;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-dark{background:var(--forest);color:#fff}
+.btn-dark:hover{background:var(--forest-2)}
+section{padding:110px 0}
+
+/* Header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+header.scrolled{background:rgba(247,243,236,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{font-family:Fraunces,serif;font-size:1.6rem;font-weight:600;color:#fff;display:flex;align-items:center;gap:10px}
+.logo span{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--brass);color:#fff;font-size:1.1rem}
+header.scrolled .logo{color:var(--forest)}
+.links{display:flex;gap:36px;font-weight:500;font-size:.95rem;color:rgba(255,255,255,.85)}
+.links a:hover{color:#fff}
+header.scrolled .links{color:var(--ink-2)}
+header.scrolled .links a:hover{color:var(--forest)}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+header.scrolled .menu-btn{color:var(--forest)}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:0 0 80px;color:#fff;overflow:hidden;background:var(--forest)}
+.hero-bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=80") center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,22,.35) 0%,rgba(15,30,22,.55) 50%,rgba(15,30,22,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.4rem);max-width:900px;margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:#e9c48c;font-weight:400}
+.hero p{max-width:560px;font-size:1.12rem;color:rgba(255,255,255,.85);margin-bottom:34px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.search{margin-top:56px;background:rgba(255,255,255,.97);border-radius:20px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:6px;max-width:920px;box-shadow:var(--shadow)}
+.search label{display:block;padding:10px 18px;border-radius:14px;color:var(--ink)}
+.search label:hover{background:var(--cream)}
+.search small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.search select{width:100%;border:0;background:none;font:500 1rem Inter,sans-serif;color:var(--ink);outline:none;appearance:none;cursor:pointer}
+.search .btn{border-radius:14px;padding:0 30px;justify-content:center}
+
+/* Intro + stats */
+.intro-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
+.intro h2{font-size:clamp(2rem,4vw,3.1rem);margin:16px 0 22px}
+.intro p{color:var(--ink-2);font-size:1.05rem;margin-bottom:16px}
+.intro-img{position:relative}
+.intro-img img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%;background:var(--line)}
+.badge{position:absolute;left:-36px;bottom:40px;background:var(--forest);color:#fff;padding:24px 28px;border-radius:16px;box-shadow:var(--shadow)}
+.badge b{font-family:Fraunces,serif;font-size:2.6rem;display:block;line-height:1;color:#e9c48c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:90px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:34px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{font-family:Fraunces,serif;font-size:2.8rem;color:var(--forest);display:block;line-height:1}
+.stat span{color:var(--muted);font-size:.92rem}
+
+/* Properties */
+.props{background:var(--paper)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem);margin-top:14px;max-width:620px}
+.sec-head p{color:var(--muted);max-width:400px}
+.filters{display:flex;gap:8px;margin-bottom:34px;flex-wrap:wrap}
+.chip{padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:none;font:500 .9rem Inter,sans-serif;color:var(--ink-2);cursor:pointer;transition:.2s}
+.chip.active,.chip:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{border-radius:var(--radius);overflow:hidden;background:var(--cream);transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--line)}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.card:hover .card-img img{transform:scale(1.06)}
+.tag{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.95);padding:6px 14px;border-radius:999px;font-size:.78rem;font-weight:600;color:var(--forest)}
+.price{position:absolute;bottom:16px;right:16px;background:var(--forest);color:#fff;padding:8px 16px;border-radius:12px;font-weight:600}
+.price small{font-weight:400;opacity:.75}
+.card-body{padding:24px}
+.card-body h3{font-size:1.35rem;margin-bottom:6px}
+.loc{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.meta{display:flex;gap:20px;padding-top:16px;border-top:1px solid var(--line);font-size:.88rem;color:var(--ink-2)}
+.center{text-align:center;margin-top:50px}
+
+/* Services */
+.services{background:var(--forest);color:#fff}
+.services .sec-head p{color:rgba(255,255,255,.7)}
+.svc{padding:40px 34px;border-radius:var(--radius);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:.3s}
+.svc:hover{background:rgba(255,255,255,.09);transform:translateY(-4px)}
+.ico{width:56px;height:56px;border-radius:14px;background:var(--brass);display:grid;place-items:center;margin-bottom:28px}
+.ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.7}
+.svc h3{font-size:1.5rem;margin-bottom:12px}
+.svc p{color:rgba(255,255,255,.72)}
+
+/* Why */
+.why-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
+.why h2{font-size:clamp(2rem,4vw,3rem);margin:14px 0 20px}
+.why .lead{color:var(--ink-2);margin-bottom:30px}
+.why-list{display:grid;gap:4px}
+.why-item{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.why-item:first-child{padding-top:0}
+.num{font-family:Fraunces,serif;font-size:1.4rem;color:var(--brass)}
+.why-item h3{font-size:1.3rem;margin-bottom:6px}
+.why-item p{color:var(--muted)}
+
+/* Process */
+.process{background:var(--brass-soft)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.step{background:var(--paper);border-radius:var(--radius);padding:32px 28px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:Fraunces,serif;font-size:3rem;color:var(--brass);opacity:.35;line-height:1;display:block;margin-bottom:18px}
+.step h3{font-size:1.25rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* Portfolio */
+.port-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.port{padding:36px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);display:flex;flex-direction:column;gap:12px;transition:.3s}
+.port:hover{border-color:var(--brass)}
+.port small{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.port h3{font-size:1.45rem}
+.port p{color:var(--ink-2)}
+
+/* Trust strip */
+.trust{padding:50px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.trust p{color:var(--muted);font-size:.9rem}
+.logos{display:flex;gap:40px;flex-wrap:wrap;align-items:center}
+.logos span{font-family:Fraunces,serif;font-size:1.3rem;color:var(--ink-2);opacity:.55}
+
+/* Contact */
+.contact-box{display:grid;grid-template-columns:1fr 1.1fr;border-radius:28px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}
+.contact-info{background:var(--forest);color:#fff;padding:60px 54px;display:flex;flex-direction:column;gap:30px}
+.contact-info h2{font-size:clamp(2rem,3.4vw,2.7rem)}
+.contact-info p{color:rgba(255,255,255,.75)}
+.ci{display:flex;gap:16px;align-items:flex-start}
+.ci .ico{margin:0;width:46px;height:46px;flex-shrink:0}
+.ci .ico svg{width:20px;height:20px}
+.ci small{display:block;color:rgba(255,255,255,.6);font-size:.8rem}
+.ci a,.ci b{font-weight:600;font-size:1.05rem}
+.always{margin-top:auto;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.08);font-size:.92rem}
+form{padding:60px 54px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form h3{grid-column:1/-1;font-size:1.6rem;margin-bottom:6px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-size:.85rem;font-weight:500;color:var(--ink-2)}
+.f input,.f select,.f textarea{font:inherit;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--cream);outline:none;transition:.2s;color:var(--ink)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--brass);background:#fff}
+.f textarea{min-height:120px;resize:vertical}
+form .btn{grid-column:1/-1;justify-content:center}
+.sent{grid-column:1/-1;color:var(--forest-2);font-weight:500;display:none}
+
+/* Footer */
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding:80px 0 30px;margin-top:110px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:50px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .logo{margin-bottom:16px}
+footer h4{color:#fff;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+footer ul{list-style:none;display:grid;gap:10px;font-size:.95rem}
+footer a:hover{color:#fff}
+.legal{display:flex;justify-content:space-between;padding-top:26px;font-size:.85rem;flex-wrap:wrap;gap:10px}
+.legal div{display:flex;gap:22px}
+
+/* Reveal */
+.r{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.r.in{opacity:1;transform:none}
+
+/* Mobile CTA */
+.mcta{display:none}
+
+@media (max-width:960px){
+  section{padding:80px 0}
+  .links,.nav-cta .btn{display:none}
+  .menu-btn{display:block}
+  .links.open{display:flex;position:absolute;top:84px;left:16px;right:16px;flex-direction:column;gap:0;background:#fff;border-radius:16px;padding:10px;box-shadow:var(--shadow);color:var(--ink)}
+  .links.open a{padding:14px 16px;border-radius:10px}
+  .links.open a:hover{background:var(--cream);color:var(--forest)}
+  .intro-grid,.why-grid,.contact-box{grid-template-columns:1fr;gap:50px}
+  .contact-box{gap:0}
+  .badge{left:16px}
+  .grid3,.steps{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .foot{grid-template-columns:1fr 1fr}
+  .search{grid-template-columns:1fr 1fr}
+  .search .btn{grid-column:1/-1;padding:16px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  .grid3,.steps,.port-grid{grid-template-columns:1fr}
+  .search{grid-template-columns:1fr 1fr;margin-top:36px}
+  .search label:first-child{grid-column:1/-1}
+  .search label{padding:8px 12px}
+  .search .btn{padding:14px}
+  .hero{padding:130px 0 110px;min-height:auto}
+  .hero p{font-size:1rem}
+  .contact-info,form{padding:40px 24px}
+  form{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .stat{padding:26px 14px}
+  .stat b{font-size:2.2rem}
+  footer{padding-bottom:100px}
+  .mcta{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:60;gap:10px}
+  .mcta .btn{flex:1;justify-content:center;box-shadow:var(--shadow)}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="logo"><span>M</span>McGowans</a>
+    <nav class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#rentals">Rentals</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:02084500845" class="btn btn-primary">Call 0208 450 0845</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <span class="eyebrow">Family-run · North West London · 30+ years</span>
+    <h1>Helping you find a home <em>with purpose.</em></h1>
+    <p>Rooms, flats and family houses across NW10, NW2 and the surrounding areas — managed by people who live and work here.</p>
+    <div class="hero-actions">
+      <a href="#rentals" class="btn btn-primary">View rentals →</a>
+      <a href="#contact" class="btn btn-ghost">I'm a landlord</a>
+    </div>
+    <div class="search">
+      <label><small>Area</small>
+        <select><option>All of NW London</option><option>NW10 · Neasden</option><option>NW2 · Cricklewood</option><option>Willesden</option></select></label>
+      <label><small>Property type</small>
+        <select><option>Any type</option><option>Room</option><option>Studio</option><option>Flat</option><option>House</option></select></label>
+      <label><small>Bedrooms</small>
+        <select><option>Any</option><option>1+</option><option>2+</option><option>3+</option></select></label>
+      <a href="#rentals" class="btn btn-dark">Search</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="intro">
+  <div class="wrap">
+    <div class="intro-grid">
+      <div class="r">
+        <span class="eyebrow">About McGowans</span>
+        <h2>A local letting agency that still answers the phone.</h2>
+        <p>For over three decades we've been letting and managing homes across North West London. We look after our own portfolio as well as properties for landlords who want a hands-on, dependable partner.</p>
+        <p>With an in-house maintenance team, a 24-hour contact line and long-standing relationships with local councils and housing associations, we keep tenancies running smoothly for everyone.</p>
+        <a href="#contact" class="btn btn-dark" style="margin-top:14px">Talk to our team</a>
+      </div>
+      <div class="intro-img r">
+        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80" alt="Bright, modern living room">
+        <div class="badge"><b>30+</b>years in NW London</div>
+      </div>
+    </div>
+    <div class="stats r">
+      <div class="stat"><b data-n="30">0</b><span>Years of local expertise</span></div>
+      <div class="stat"><b data-n="50">0</b><span>Homes under management</span></div>
+      <div class="stat"><b data-n="24">0</b><span>Hour maintenance line</span></div>
+      <div class="stat"><b data-n="4">0</b><span>Portfolio companies</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="rentals" class="props">
+  <div class="wrap">
+    <div class="sec-head r">
+      <div><span class="eyebrow">Available now</span><h2>A handpicked selection of homes</h2></div>
+      <p>Every property is personally inspected and maintained by our own team before it's listed.</p>
+    </div>
+    <div class="filters r" id="filters">
+      <button class="chip active" data-f="all">All</button>
+      <button class="chip" data-f="room">Rooms</button>
+      <button class="chip" data-f="flat">Flats</button>
+      <button class="chip" data-f="house">Houses</button>
+    </div>
+    <div class="grid3" id="cards">
+      <article class="card r" data-t="flat">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900&q=80" alt=""><span class="tag">Flat</span><span class="price">£1,650 <small>/ pcm</small></span></div>
+        <div class="card-body"><h3>Two-bed garden flat</h3><div class="loc">Neasden Lane, NW10</div><div class="meta"><span>2 beds</span><span>1 bath</span><span>Garden</span></div></div>
+      </article>
+      <article class="card r" data-t="room">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=900&q=80" alt=""><span class="tag">Room</span><span class="price">£750 <small>/ pcm</small></span></div>
+        <div class="card-body"><h3>Double room, bills included</h3><div class="loc">Willesden, NW10</div><div class="meta"><span>1 bed</span><span>Shared bath</span><span>Furnished</span></div></div>
+      </article>
+      <article class="card r" data-t="house">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900&q=80" alt=""><span class="tag">House</span><span class="price">£2,450 <small>/ pcm</small></span></div>
+        <div class="card-body"><h3>Three-bed family home</h3><div class="loc">Cricklewood, NW2</div><div class="meta"><span>3 beds</span><span>2 baths</span><span>Parking</span></div></div>
+      </article>
+      <article class="card r" data-t="flat">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900&q=80" alt=""><span class="tag">Studio</span><span class="price">£1,150 <small>/ pcm</small></span></div>
+        <div class="card-body"><h3>Modern studio apartment</h3><div class="loc">Dollis Hill, NW2</div><div class="meta"><span>Studio</span><span>1 bath</span><span>Furnished</span></div></div>
+      </article>
+      <article class="card r" data-t="room">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900&q=80" alt=""><span class="tag">Room</span><span class="price">£820 <small>/ pcm</small></span></div>
+        <div class="card-body"><h3>En-suite room in shared house</h3><div class="loc">Harlesden, NW10</div><div class="meta"><span>1 bed</span><span>En-suite</span><span>Bills incl.</span></div></div>
+      </article>
+      <article class="card r" data-t="house">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80" alt=""><span class="tag">House</span><span class="price">£2,900 <small>/ pcm</small></span></div>
+        <div class="card-body"><h3>Four-bed semi-detached</h3><div class="loc">Kingsbury, NW9</div><div class="meta"><span>4 beds</span><span>2 baths</span><span>Garden</span></div></div>
+      </article>
+    </div>
+    <div class="center"><a href="#contact" class="btn btn-dark">View all properties →</a></div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="wrap">
+    <div class="sec-head r">
+      <div><span class="eyebrow">What we offer</span><h2>Everything a tenancy needs, under one roof</h2></div>
+      <p>From the first viewing to the day a boiler needs fixing at midnight — we handle it ourselves.</p>
+    </div>
+    <div class="grid3">
+      <div class="svc r">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>In-house maintenance</h3>
+        <p>Our own maintenance team and a 24-hour line mean repairs are handled quickly — no chasing third-party contractors.</p>
+      </div>
+      <div class="svc r">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+        <h3>Residential lettings</h3>
+        <p>Studios, rooms, flats and family homes across North West London, each one inspected and cared for by us.</p>
+      </div>
+      <div class="svc r">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></div>
+        <h3>Local housing</h3>
+        <p>We work closely with local councils and housing associations to place tenants in safe, well-managed homes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap why-grid">
+    <div class="r" style="position:sticky;top:120px">
+      <span class="eyebrow">Why McGowans</span>
+      <h2>Trusted by landlords and tenants alike</h2>
+      <p class="lead">Nearly three decades in the same neighbourhood has taught us what makes a tenancy work — and what makes people stay.</p>
+      <a href="#contact" class="btn btn-primary">Book a valuation</a>
+    </div>
+    <div class="why-list">
+      <div class="why-item r"><span class="num">01</span><div><h3>Local expertise</h3><p>We know every street in NW10 and NW2 — rents, transport, schools and what tenants are looking for.</p></div></div>
+      <div class="why-item r"><span class="num">02</span><div><h3>Carefully selected properties</h3><p>Only homes we'd be happy to live in ourselves make it onto our books.</p></div></div>
+      <div class="why-item r"><span class="num">03</span><div><h3>Personal service</h3><p>A family business, so you speak to the same people from start to finish.</p></div></div>
+      <div class="why-item r"><span class="num">04</span><div><h3>Fast &amp; efficient lettings</h3><p>A straightforward process that gets good tenants into good homes without delay.</p></div></div>
+      <div class="why-item r"><span class="num">05</span><div><h3>Trusted reputation</h3><p>Proud NRLA members with long-standing council and housing-association partnerships.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <div class="sec-head r">
+      <div><span class="eyebrow">How we work</span><h2>From first enquiry to moving in</h2></div>
+      <p>Simple, transparent and handled by one team the whole way through.</p>
+    </div>
+    <div class="steps">
+      <div class="step r"><h3>Enquire</h3><p>Call, email or send a form — we reply the same working day.</p></div>
+      <div class="step r"><h3>View</h3><p>Arrange a viewing at a time that suits you, in person with our team.</p></div>
+      <div class="step r"><h3>Secure</h3><p>Quick referencing and clear paperwork, with no hidden surprises.</p></div>
+      <div class="step r"><h3>Move in</h3><p>Keys in hand, plus 24-hour support for as long as you stay.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="sec-head r">
+      <div><span class="eyebrow">Our portfolio</span><h2>The McGowans group</h2></div>
+      <p>Four companies, one team — all managed from 300 Neasden Lane.</p>
+    </div>
+    <div class="port-grid">
+      <div class="port r"><small>HMO · ~40 properties</small><h3>JWM HMO Holdings LLP</h3><p>Multiple-occupancy homes let to social housing and private rental applicants.</p></div>
+      <div class="port r"><small>Residential · ~10 dwellings</small><h3>WMJH Ltd</h3><p>Leasehold and freehold tenanted dwellings, with ongoing acquisition plans.</p></div>
+      <div class="port r"><small>Managed portfolio</small><h3>O'Dea Properties</h3><p>A cluster of dwellings owned by Jillian McGowan and managed by our lettings team.</p></div>
+      <div class="port r"><small>Mixed use</small><h3>William McGowan Property Investments LLP</h3><p>Acquiring combined residential and commercial premises, from retail to hospitality units.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <p>Accredited &amp; working with</p>
+    <div class="logos"><span>NRLA Member</span><span>Local Councils</span><span>Housing Associations</span></div>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box r">
+      <div class="contact-info">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Looking for a home, or a team to manage yours?</h2>
+        <p>Drop in, call or send us a message — a real person will get back to you.</p>
+        <div class="ci"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><small>Phone</small><a href="tel:02084500845">0208 450 0845</a></div></div>
+        <div class="ci"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><small>Email</small><a href="mailto:info@williammcgowanlettings.com">info@williammcgowanlettings.com</a></div></div>
+        <div class="ci"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><small>Office</small><b>300 Neasden Lane, London NW10 0AD</b></div></div>
+        <div class="always">🛠️ Tenants: our maintenance line is open 24 hours a day.</div>
+      </div>
+      <form id="form">
+        <h3>Send an enquiry</h3>
+        <div class="f"><label>Full name</label><input required placeholder="Your name"></div>
+        <div class="f"><label>Phone</label><input placeholder="07…"></div>
+        <div class="f full"><label>Email</label><input type="email" required placeholder="you@example.com"></div>
+        <div class="f full"><label>I am a…</label><select><option>Tenant looking for a home</option><option>Landlord</option><option>Council / housing association</option><option>Existing tenant (maintenance)</option></select></div>
+        <div class="f full"><label>Message</label><textarea placeholder="Tell us what you're looking for"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send message →</button>
+        <p class="sent" id="sent">Thanks — this is a prototype, so nothing was sent.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a href="#" class="logo"><span>M</span>McGowans</a><p>Family-run letting agency helping people across North West London find a home with purpose since the 1990s.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#about">About us</a></li><li><a href="#rentals">Rentals</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Services</h4><ul><li>In-house maintenance</li><li>Residential lettings</li><li>Local housing</li><li>Property management</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:02084500845">0208 450 0845</a></li><li>300 Neasden Lane</li><li>London NW10 0AD</li><li><a href="#">Facebook</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 McGowans. All rights reserved.</span><div><a href="#">Privacy policy</a><a href="#">Terms &amp; conditions</a></div></div>
+  </div>
+</footer>
+
+<div class="mcta"><a href="tel:02084500845" class="btn btn-dark">Call us</a><a href="#rentals" class="btn btn-primary">View rentals</a></div>
+
+<script>
+const hdr=document.getElementById('hdr');
+const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>40);
+addEventListener('scroll',onScroll);onScroll();
+const links=document.getElementById('links');
+document.getElementById('menuBtn').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-n]').forEach(el=>{
+    const n=+el.dataset.n;let i=0;const t=setInterval(()=>{i++;el.textContent=Math.round(n*i/40)+(el.dataset.n==='30'||el.dataset.n==='50'?'+':'');if(i>=40)clearInterval(t)},30);
+  });
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===b));
+  document.querySelectorAll('#cards .card').forEach(c=>c.style.display=(b.dataset.f==='all'||c.dataset.t===b.dataset.f)?'':'none');
+});
+
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block'});
+</script>
+</body>
+</html>
