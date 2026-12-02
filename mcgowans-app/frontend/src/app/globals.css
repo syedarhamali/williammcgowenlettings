@@ -473,3 +473,29 @@ button.btn:disabled{opacity:.6;cursor:wait}
 .costs a{margin-left:auto;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;border-bottom:2px solid var(--yellow);color:var(--text)}
 @media (max-width:1100px){.fee-intro,.fee-grid{grid-template-columns:1fr;gap:40px}.doc{flex-basis:calc(50% - 1px)}}
 @media (max-width:640px){.doc{flex-basis:100%}.fee{padding:22px 20px}.calc-out{grid-template-columns:1fr 1fr}.costs a{margin-left:0}.glance b{font-size:2.2rem}}
+
+/* Legal pages */
+.legal{display:grid;grid-template-columns:260px 1fr;gap:70px;align-items:start}
+.legal-toc{position:sticky;top:110px;font-size:.9rem}
+.legal-toc ol{list-style:none;counter-reset:t;margin:16px 0 30px;display:grid;gap:2px;border-left:1px solid var(--greige)}
+.legal-toc li{counter-increment:t}
+.legal-toc a{display:block;padding:6px 0 6px 16px;color:var(--soft);margin-left:-1px;border-left:2px solid transparent;transition:.2s}
+.legal-toc a::before{content:counter(t,decimal-leading-zero) "  ";font-size:.72rem;color:var(--greige);margin-right:6px}
+.legal-toc a:hover{color:var(--text);border-color:var(--yellow)}
+.legal-help{display:grid;gap:4px;padding:18px;background:#fff;border:1px solid var(--linen)}
+.legal-help a{word-break:break-all;color:var(--text)}
+.legal-help a:hover{text-decoration:underline}
+.legal-body{max-width:780px;font-size:1.02rem}
+.legal-intro p{font-family:var(--serif);font-size:1.6rem;line-height:1.35;color:var(--text)}
+.legal-sec{scroll-margin-top:100px;padding-top:12px}
+.legal-sec h2{font-size:2rem;display:flex;align-items:baseline;gap:14px}
+.legal-sec h2 span{font-family:var(--sans);font-size:.75rem;letter-spacing:.14em;background:var(--yellow);padding:3px 8px;transform:translateY(-4px)}
+.legal-sec>*+*{margin-top:1em}
+.legal-sec ul{display:grid;gap:6px}
+.legal-sec em{color:var(--soft)}
+.legal-sec code{font-size:.85em}
+.form-note{font-size:.8rem;color:var(--soft)}
+.form-note a{border-bottom:1px solid var(--yellow);color:var(--text)}
+.news .form-note{width:100%;margin-top:8px;color:rgba(28,28,28,.75)}
+@media (max-width:1100px){.legal{grid-template-columns:1fr;gap:30px}.legal-toc{position:static}.legal-toc ol{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.legal-toc ol{grid-template-columns:1fr}.legal-intro p{font-size:1.35rem}.legal-sec h2{font-size:1.6rem}}

@@ -1,6 +1,7 @@
 "use client";
 // Enquiry, contact and newsletter forms — validate like the prototype, then
 // post to the Node.js API.
+import Link from "next/link";
 import { useState } from "react";
 import { useToast } from "./Chrome";
 
@@ -91,6 +92,7 @@ export function PropertyEnquiry({ slug, title, fullAddress, isLet }: { slug: str
       )}
       <Message initial={`I'm interested in ${fullAddress}.`} />
       <button className="btn block" type="submit" style={{ marginTop: 8 }} disabled={s.busy}>{s.busy ? "Sending…" : "Send inquiry"}</button>
+      <p className="form-note">We&apos;ll use your details to respond to your enquiry. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
       {s.error && <div className="form-err">{s.error}</div>}
       <div className={`ok-msg ${s.done ? "show" : ""}`}>Thank you! Your enquiry about {title} has been received.</div>
     </form>
@@ -120,6 +122,7 @@ export function ContactForm({ defaultType }: { defaultType?: string }) {
         <Message rows={4} />
       </div>
       <button className="btn solid" type="submit" style={{ marginTop: 12 }} disabled={s.busy}>{s.busy ? "Sending…" : "Submit"}</button>
+      <p className="form-note">We&apos;ll use your details to respond to your enquiry. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
       {s.error && <div className="form-err">{s.error}</div>}
       <div className={`ok-msg ${s.done ? "show" : ""}`}>Thank you! Your message has been sent — we respond within 24 hours.</div>
     </form>
@@ -145,6 +148,7 @@ export function Newsletter() {
       <input type="email" placeholder="Your email address" aria-label="Email address" required />
       <button className="btn" type="submit" disabled={busy}>Subscribe</button>
       <div className="msg" aria-live="polite">{msg}</div>
+      <p className="form-note">You can unsubscribe at any time. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
     </form>
   );
 }

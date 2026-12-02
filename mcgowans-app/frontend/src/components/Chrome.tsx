@@ -94,8 +94,6 @@ export function Header() {
 
 /* ---------- Footer ---------- */
 export function Footer() {
-  const toast = useToast();
-  const soon = (e: React.MouseEvent) => { e.preventDefault(); toast("This page is coming soon."); };
   return (
     <>
       <div className="partners"><div className="wrap">
@@ -123,7 +121,7 @@ export function Footer() {
         </div>
         <div className="f-legal">
           <span>© {new Date().getFullYear()} McGowans. All rights reserved.</span>
-          <span><Link href="/tenant-fees">Tenant Fees</Link> · <a href="#" onClick={soon}>Privacy Policy</a> · <a href="#" onClick={soon}>Terms &amp; Conditions</a></span>
+          <span><Link href="/tenant-fees">Tenant Fees</Link> · <Link href="/privacy-policy">Privacy Policy</Link> · <Link href="/terms">Terms &amp; Conditions</Link></span>
         </div>
       </div></footer>
       <div className="mbook"><a href={SITE.tel}>Call us</a><Link href="/rentals">View rentals</Link></div>
