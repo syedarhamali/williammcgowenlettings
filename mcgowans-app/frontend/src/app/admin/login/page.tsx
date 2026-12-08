@@ -4,8 +4,6 @@ import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { api } from "@/lib/admin";
-import { loadRecaptcha, recaptchaToken } from "@/lib/recaptcha";
-import { RecaptchaNote } from "@/components/Forms";
 
 const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true" className="li-ic"><path d={d} /></svg>
@@ -42,12 +40,12 @@ function LoginForm() {
       </aside>
 
       <div className="login-pane">
-        <form className="box" noValidate={false} onFocus={() => { loadRecaptcha()?.catch(() => {}); }} onSubmit={async (e) => {
+        <form className="box" noValidate={false} onSubmit={async (e) => {
           e.preventDefault();
           const v = Object.fromEntries(new FormData(e.currentTarget));
           setBusy(true); setErr("");
           try {
-            await api("/auth/login", { body: { ...v, recaptchaToken: await recaptchaToken("login") } });
+            await api("/auth/login", { body: v });
             router.replace(next && next.startsWith("/admin") ? next : "/admin");
           } catch (e) { setErr((e as Error).message); setBusy(false); }
         }}>
@@ -89,7 +87,6 @@ function LoginForm() {
             <Link href="/" className="back">← Back to website</Link>
             <span>Forgot your password? Contact your website administrator.</span>
           </div>
-          <RecaptchaNote />
         </form>
       </div>
     </div>
