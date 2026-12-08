@@ -19,7 +19,10 @@ export function loadRecaptcha(): Promise<Grecaptcha> | null {
     s.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(RECAPTCHA_SITE_KEY)}`;
     s.async = true;
     s.onload = () => window.grecaptcha!.ready(() => resolve(window.grecaptcha!));
-    s.onerror = () => { loading = null; reject(new Error("Couldn't load the spam check — please check your connection and try again.")); };
+    s.onerror = () => {
+      loading = null;
+      reject(new Error("Our spam check (Google reCAPTCHA) couldn't load — an ad or privacy blocker may be stopping it. Please allow it and try again, or call or email us instead."));
+    };
     document.head.appendChild(s);
   });
   return loading;
@@ -29,5 +32,9 @@ export function loadRecaptcha(): Promise<Grecaptcha> | null {
 export async function recaptchaToken(action: string): Promise<string | undefined> {
   const g = loadRecaptcha();
   if (!g) return undefined;
-  return (await g).execute(RECAPTCHA_SITE_KEY, { action });
+  const api = await Promise.race([
+    g,
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error("Our spam check is taking too long to load. Please try again, or call or email us instead.")), 10000)),
+  ]);
+  return api.execute(RECAPTCHA_SITE_KEY, { action });
 }
