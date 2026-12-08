@@ -151,3 +151,38 @@
   .sticky{position:static}
 }
 @media (max-width:560px){.f2,.f3{grid-template-columns:1fr}.tbl .hide-sm{display:none}}
+
+/* Website content editor */
+.ce-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ce-card{display:grid;gap:6px;align-content:start;transition:.15s}
+.ce-card:hover{border-color:var(--night);transform:translateY(-1px)}
+.ce-card h2{margin:0}
+.ce-card p{color:#444;font-size:.9rem}
+.ce-card.site{background:#fffbe6;border-color:#f0dc7a}
+.ce-sec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.ce-sec>summary::-webkit-details-marker{display:none}
+.ce-sec>summary h2{margin:0}
+.ce-sec>summary h2::before{content:"▸";display:inline-block;width:18px;color:var(--muted);transition:.15s}
+.ce-sec[open]>summary h2::before{transform:rotate(90deg)}
+.ce-sec .m{color:var(--muted);font-size:.8rem}
+.ce-body{padding:0 20px 20px;border-top:1px solid var(--bd);padding-top:16px}
+.ce-body>.hint{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.ce-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ce-fields .fld.wide{grid-column:1/-1}
+.ce-list{display:grid;gap:8px}
+.ce-list .lab{font-size:.82rem;font-weight:500}
+.ce-list .m{color:var(--muted);font-weight:400}
+.ce-item{border:1px solid var(--bd);border-radius:8px;background:#fcfbf9}
+.ce-item-h{display:flex;align-items:center;gap:8px;padding:6px 8px}
+.ce-item-h input{flex:1}
+.ce-toggle{flex:1;text-align:left;background:none;border:0;font:500 .9rem var(--sans);padding:6px;cursor:pointer;color:var(--night);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ce-toggle .caret{display:inline-block;width:16px;color:var(--muted)}
+.ce-ctl{display:flex;gap:4px;flex-shrink:0}
+.ce-item-b{padding:4px 14px 14px;border-top:1px solid var(--bd)}
+.ce-item-b .ce-fields{margin-top:10px}
+.ce-hours{display:grid;gap:6px}
+.ce-day{display:grid;grid-template-columns:110px 100px 130px 20px 130px;justify-content:start;align-items:center;gap:10px}
+.ce-day input[type=time]{padding:6px 8px}
+.ce-bar{position:sticky;bottom:14px;margin-top:20px;max-width:900px;display:flex;align-items:center;gap:10px;background:var(--night);color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.ce-bar span{flex:1;font-size:.9rem}
+@media (max-width:700px){.ce-fields{grid-template-columns:1fr}.ce-day{grid-template-columns:1fr 1fr;row-gap:4px}.ce-day span{display:none}}

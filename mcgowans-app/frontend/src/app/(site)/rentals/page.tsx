@@ -1,8 +1,8 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { getProperties } from "@/lib/api";
+import { getContent, getProperties } from "@/lib/api";
+import { PageHero } from "@/components/PageHero";
 import { PropCard } from "@/components/Cards";
 import { RentalFilters } from "@/components/Widgets";
 
@@ -13,18 +13,11 @@ type SP = Promise<Record<string, string | string[] | undefined>>;
 export default async function Rentals({ searchParams }: { searchParams: SP }) {
   const raw = await searchParams;
   const q = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
-  const list = await getProperties({ area: q.area, type: q.type, beds: q.beds, status: q.status, max: q.max, sort: q.sort });
+  const [list, { rentals: c }] = await Promise.all([getProperties({ area: q.area, type: q.type, beds: q.beds, status: q.status, max: q.max, sort: q.sort }), getContent("rentals")]);
 
   return (
     <>
-      <div className="phero">
-        <img className="bg cover" src="/img/london/regent-street-crowds.webp" alt="" />
-        <div className="wrap">
-          <div className="crumbs"><Link href="/">Home</Link> / <b>Rental properties</b></div>
-          <h1>Rental properties</h1>
-          <p>Discover quality rental properties across North West London, carefully selected to suit a variety of lifestyles and requirements.</p>
-        </div>
-      </div>
+      <PageHero crumb="Rental properties" hero={c.hero} />
 
       <section style={{ paddingTop: 0 }}>
         <div className="wrap">

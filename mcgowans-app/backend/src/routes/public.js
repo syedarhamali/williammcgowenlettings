@@ -1,7 +1,7 @@
 // Public, unauthenticated API used by the website.
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
-import { Property, Post, Enquiry, Subscriber } from "../models.js";
+import { Property, Post, Enquiry, Subscriber, Content } from "../models.js";
 import { ah, isEmail, HttpError } from "../lib.js";
 
 const r = Router();
@@ -54,6 +54,14 @@ r.get("/posts/:slug", ah(async (req, res) => {
   if (!p) throw new HttpError(404, "Post not found");
   const more = await Post.find({ ...livePosts(), _id: { $ne: p._id } }).sort({ publishedAt: -1 }).limit(3).select(POST_LIST_FIELDS);
   res.json({ ...p.toJSON(), more });
+}));
+
+/* ---------- Editable page content ---------- */
+// Returns the saved content for one or more keys: /api/content?keys=site,home
+r.get("/content", ah(async (req, res) => {
+  const keys = String(req.query.keys || "").split(",").map((k) => k.trim()).filter((k) => /^[a-z][a-z0-9-]{0,40}$/.test(k)).slice(0, 10);
+  const rows = keys.length ? await Content.find({ key: { $in: keys } }).lean() : [];
+  res.json(Object.fromEntries(keys.map((k) => [k, rows.find((r) => r.key === k)?.data ?? {}])));
 }));
 
 /* ---------- Forms ---------- */

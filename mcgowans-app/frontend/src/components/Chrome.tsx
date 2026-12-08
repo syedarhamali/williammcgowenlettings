@@ -4,7 +4,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { NAV, SITE } from "@/lib/site";
+import { NAV } from "@/lib/site";
+import { telOf, type SiteContent } from "@/lib/content";
 
 /* ---------- Toast ---------- */
 const ToastCtx = createContext<(msg: string) => void>(() => {});
@@ -53,7 +54,9 @@ export function Reveal() {
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
 /* ---------- Header ---------- */
-export function Header() {
+export function Header({ site }: { site: SiteContent }) {
+  const { phone, email, addressShort } = site.contact;
+  const tel = telOf(phone);
   const path = usePathname();
   const [fixed, setFixed] = useState(false);
   const [open, setOpen] = useState(false);
@@ -70,9 +73,9 @@ export function Header() {
   return (
     <>
       <div className="util"><div className="wrap">
-        <span className="hide">{SITE.address}</span>
-        <span><a href={SITE.tel}>Call us now · {SITE.phone}</a></span>
-        <span className="hide"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
+        <span className="hide">{addressShort}</span>
+        <span><a href={tel}>Call us now · {phone}</a></span>
+        <span className="hide"><a href={`mailto:${email}`}>{email}</a></span>
       </div></div>
       <header id="hdr" className={fixed ? "fixed" : ""}><div className="wrap bar">
         <nav className="side">{NAV.slice(0, 2).map(link)}</nav>
@@ -80,51 +83,55 @@ export function Header() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/mcgowans-logo.png" alt="McGowans" />
         </Link>
-        <nav className="side r">{NAV.slice(2).map(link)}<a href={SITE.tel} className="btn light sm">Call us now</a></nav>
+        <nav className="side r">{NAV.slice(2).map(link)}<a href={tel} className="btn light sm">Call us now</a></nav>
         <button className="burger" aria-label="Open menu" onClick={() => setOpen(true)}><span /><span /><span /></button>
       </div></header>
       <div className={`drawer ${open ? "open" : ""}`} role="dialog" aria-label="Menu" aria-hidden={!open} inert={!open}>
         <button className="x" aria-label="Close menu" onClick={() => setOpen(false)}>×</button>
         {NAV.map(link)}
-        <a href={SITE.tel} className="btn solid">Call {SITE.phone}</a>
+        <a href={tel} className="btn solid">Call {phone}</a>
       </div>
     </>
   );
 }
 
 /* ---------- Footer ---------- */
-export function Footer() {
+export function Footer({ site }: { site: SiteContent }) {
+  const { phone, email, addressFull, facebook } = site.contact;
+  const tel = telOf(phone);
+  const address = addressFull.split("\n").map((l) => l.trim()).filter(Boolean);
+  const partners = site.footer.partners.filter((p) => p.image);
   return (
     <>
-      <div className="partners"><div className="wrap">
-        <span className="kicker">We are partners with</span>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/nrla.png" alt="NRLA members" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/tpo.jpg" alt="The Property Ombudsman" />
-      </div></div>
+      {partners.length > 0 && (
+        <div className="partners"><div className="wrap">
+          <span className="kicker">We are partners with</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {partners.map((p, i) => <img key={i} src={p.image} alt={p.alt} />)}
+        </div></div>
+      )}
       <footer><div className="wrap">
         <div className="f-grid">
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <Link href="/" className="logo"><img src="/img/mcgowans-logo.png" alt="McGowans" /></Link>
-            <p>Real estate specialists in properties around North West London.</p>
+            <p>{site.footer.about}</p>
           </div>
           <div><h4>Pages</h4><ul>{NAV.map(([h, t]) => <li key={h}><Link href={h}>{t}</Link></li>)}<li><Link href="/tenant-fees">Tenant Fees</Link></li></ul></div>
-          <div><h4>Services</h4><ul><li>JWM HMO Holdings LLP</li><li>WMJH Ltd</li><li>O&apos;Dea Properties</li><li>William McGowan Property Investments LLP</li><li>McGowan Lettings</li></ul></div>
+          <div><h4>Services</h4><ul>{site.footer.services.filter((x) => x.text).map((x, i) => <li key={i}>{x.text}</li>)}</ul></div>
           <div><h4>Contact information</h4><ul>
-            <li><span className="lbl" style={{ color: "rgba(255,255,255,.4)" }}>Email address</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-            <li><span className="lbl" style={{ color: "rgba(255,255,255,.4)" }}>Our offices</span>300 Neasden Lane, London NW10 0AD</li>
-            <li><span className="lbl" style={{ color: "rgba(255,255,255,.4)" }}>Phone number</span><a href={SITE.tel}>{SITE.phone}</a></li>
-            <li><a href={SITE.facebook} target="_blank" rel="noopener">Facebook ↗</a></li>
+            <li><span className="lbl" style={{ color: "rgba(255,255,255,.4)" }}>Email address</span><a href={`mailto:${email}`}>{email}</a></li>
+            <li><span className="lbl" style={{ color: "rgba(255,255,255,.4)" }}>Our offices</span>{address.slice(address.length > 2 ? 1 : 0, 3).join(", ")}</li>
+            <li><span className="lbl" style={{ color: "rgba(255,255,255,.4)" }}>Phone number</span><a href={tel}>{phone}</a></li>
+            {facebook && <li><a href={facebook} target="_blank" rel="noopener">Facebook ↗</a></li>}
           </ul></div>
         </div>
         <div className="f-legal">
-          <span>© {new Date().getFullYear()} McGowans. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {site.company.tradingAs || "McGowans"}. All rights reserved.</span>
           <span><Link href="/tenant-fees">Tenant Fees</Link> · <Link href="/privacy-policy">Privacy Policy</Link> · <Link href="/terms">Terms &amp; Conditions</Link></span>
         </div>
       </div></footer>
-      <div className="mbook"><a href={SITE.tel}>Call us</a><Link href="/rentals">View rentals</Link></div>
+      <div className="mbook"><a href={tel}>Call us</a><Link href="/rentals">View rentals</Link></div>
     </>
   );
 }

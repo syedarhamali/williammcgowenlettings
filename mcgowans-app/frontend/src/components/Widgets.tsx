@@ -2,6 +2,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import type { Week } from "@/lib/content";
+import { isOpenNow } from "@/lib/hours";
 
 /* ---------- Home hero slider ---------- */
 export function HeroSlider({ images, children }: { images: string[]; children: React.ReactNode }) {
@@ -45,18 +47,14 @@ export function Reviews({ items }: { items: { quote: string; cite: string }[] })
 }
 
 /* ---------- Office open / closed (UK time) ---------- */
-export function OpenNow() {
+export function OpenNow({ week }: { week: Week }) {
   const [open, setOpen] = useState<boolean | null>(null);
   useEffect(() => {
-    const calc = () => {
-      const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/London" }));
-      const d = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
-      setOpen((d >= 1 && d <= 5 && h >= 9 && h < 18) || (d === 6 && h >= 10 && h < 13));
-    };
+    const calc = () => setOpen(isOpenNow(week));
     const t = setTimeout(calc, 0);
     const iv = setInterval(calc, 60000);
     return () => { clearTimeout(t); clearInterval(iv); };
-  }, []);
+  }, [week]);
   if (open === null) return null;
   return (
     <div className={`open-now ${open ? "on" : ""}`}><i /><span>{open ? "Office open now" : "Office closed — call for emergencies"}</span></div>

@@ -91,6 +91,17 @@ const subscriberSchema = new Schema({
 }, opts);
 export const Subscriber = model("Subscriber", subscriberSchema);
 
+/* ---------- Editable website content ----------
+   One document per page ("home", "about", …) plus "site" for shared settings
+   (phone, address, opening hours, footer). The shape of `data` is defined by
+   the frontend (src/lib/content.ts), which also holds the defaults. */
+const contentSchema = new Schema({
+  key: { type: String, required: true, unique: true, match: /^[a-z][a-z0-9-]{0,40}$/ },
+  data: { type: Schema.Types.Mixed, default: {} },
+  updatedBy: { type: String, default: null },
+}, { ...opts, minimize: false });
+export const Content = model("Content", contentSchema);
+
 /* ---------- Connection ---------- */
 let connecting = null;
 /** Connect once and reuse the connection (important on serverless, where the module stays warm between requests). */
@@ -100,7 +111,7 @@ export function connectDB() {
   mongoose.set("strictQuery", true);
   connecting = (async () => {
     await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000, maxPoolSize: 10 });
-    await Promise.all([User, Property, Post, Enquiry, Subscriber].map((m) => m.createIndexes()));
+    await Promise.all([User, Property, Post, Enquiry, Subscriber, Content].map((m) => m.createIndexes()));
     return mongoose.connection;
   })().catch((e) => { connecting = null; throw e; });
   return connecting;

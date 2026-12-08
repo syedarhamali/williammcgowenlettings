@@ -12,6 +12,7 @@ export const useAdmin = () => useContext(AdminCtx);
 
 const NAV: [string, string, string][] = [
   ["/admin", "Dashboard", "▦"],
+  ["/admin/content", "Website content", "▤"],
   ["/admin/properties", "Properties", "⌂"],
   ["/admin/posts", "Journal", "✎"],
   ["/admin/enquiries", "Enquiries", "✉"],

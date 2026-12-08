@@ -490,7 +490,7 @@ button.btn:disabled{opacity:.6;cursor:wait}
 .legal-sec{scroll-margin-top:100px;padding-top:12px}
 .legal-sec h2{font-size:2rem;display:flex;align-items:baseline;gap:14px}
 .legal-sec h2 span{font-family:var(--sans);font-size:.75rem;letter-spacing:.14em;background:var(--yellow);padding:3px 8px;transform:translateY(-4px)}
-.legal-sec>*+*{margin-top:1em}
+.legal-sec>*+*,.legal-sec>div>*+*{margin-top:1em}
 .legal-sec ul{display:grid;gap:6px}
 .legal-sec em{color:var(--soft)}
 .legal-sec code{font-size:.85em}
@@ -499,3 +499,7 @@ button.btn:disabled{opacity:.6;cursor:wait}
 .news .form-note{width:100%;margin-top:8px;color:rgba(28,28,28,.75)}
 @media (max-width:1100px){.legal{grid-template-columns:1fr;gap:30px}.legal-toc{position:static}.legal-toc ol{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.legal-toc ol{grid-template-columns:1fr}.legal-intro p{font-size:1.35rem}.legal-sec h2{font-size:1.6rem}}
+
+.member .ph.has{border:0;padding:0;overflow:hidden}
+.hours-note{font-size:.85rem;color:rgba(255,255,255,.6);margin-top:8px}
+.hours-notice{margin-top:12px;padding:10px 14px;background:var(--yellow);color:var(--night);font-size:.92rem;font-weight:500}

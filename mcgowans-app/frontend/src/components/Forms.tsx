@@ -100,11 +100,11 @@ export function PropertyEnquiry({ slug, title, fullAddress, isLet }: { slug: str
 }
 
 /* ---------- Contact page ---------- */
-export function ContactForm({ defaultType }: { defaultType?: string }) {
-  const s = useEnquiry("Thank you — we'll respond within 24 hours.");
+export function ContactForm({ defaultType, kicker = "Let's connect", title = "Send us a message", success = "Thank you! Your message has been sent — we respond within 24 hours." }: { defaultType?: string; kicker?: string; title?: string; success?: string }) {
+  const s = useEnquiry(success);
   return (
     <form noValidate onSubmit={s.onSubmit} onInput={s.clear}>
-      <div><span className="kicker">Let&apos;s connect</span><h2 style={{ marginTop: 10 }}>Send us a message</h2></div>
+      <div><span className="kicker">{kicker}</span><h2 style={{ marginTop: 10 }}>{title}</h2></div>
       <Honeypot />
       <div className="fgrid">
         <F f={{ name: "name", label: "Full name", required: true, err: "Please enter your name" }} bad={!!s.bad.name} />
@@ -124,7 +124,7 @@ export function ContactForm({ defaultType }: { defaultType?: string }) {
       <button className="btn solid" type="submit" style={{ marginTop: 12 }} disabled={s.busy}>{s.busy ? "Sending…" : "Submit"}</button>
       <p className="form-note">We&apos;ll use your details to respond to your enquiry. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
       {s.error && <div className="form-err">{s.error}</div>}
-      <div className={`ok-msg ${s.done ? "show" : ""}`}>Thank you! Your message has been sent — we respond within 24 hours.</div>
+      <div className={`ok-msg ${s.done ? "show" : ""}`}>{success}</div>
     </form>
   );
 }

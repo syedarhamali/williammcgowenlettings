@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 import multer from "multer";
 import path from "node:path";
 import crypto from "node:crypto";
-import { User, Property, Post, Enquiry, Subscriber } from "../models.js";
+import { User, Property, Post, Enquiry, Subscriber, Content } from "../models.js";
 import { ah, requireAuth, HttpError, uniqueSlug, isEmail, oid, cleanProperty, cleanPost } from "../lib.js";
 import { put } from "@vercel/blob";
 import { UPLOAD_DIR, USE_BLOB } from "../paths.js";
@@ -180,10 +180,30 @@ r.post("/password", ah(async (req, res) => {
   res.json({ ok: true });
 }));
 
+/* ---------- Website content ---------- */
+const contentKey = (k) => {
+  if (!/^[a-z][a-z0-9-]{0,40}$/.test(k)) throw new HttpError(400, "Bad content key");
+  return k;
+};
+r.get("/content/:key", ah(async (req, res) => {
+  const row = await Content.findOne({ key: contentKey(req.params.key) }).lean();
+  res.json({ key: req.params.key, data: row?.data ?? {}, updatedAt: row?.updatedAt ?? null, updatedBy: row?.updatedBy ?? null });
+}));
+r.put("/content/:key", ah(async (req, res) => {
+  const data = req.body?.data;
+  if (!data || typeof data !== "object" || Array.isArray(data)) throw new HttpError(400, "Content must be an object");
+  const row = await Content.findOneAndUpdate(
+    { key: contentKey(req.params.key) },
+    { data, updatedBy: req.user.email },
+    { upsert: true, new: true, setDefaultsOnInsert: true },
+  ).lean();
+  res.json({ key: row.key, data: row.data, updatedAt: row.updatedAt, updatedBy: row.updatedBy });
+}));
+
 /* ---------- Image uploads ---------- */
 // Local dev: saved to backend/uploads. Production (BLOB_READ_WRITE_TOKEN set): Vercel Blob.
 // Vercel limits request bodies to 4.5 MB, so the admin uploads one photo per request.
-const ALLOWED = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif", "image/avif": ".avif" };
+const ALLOWED = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif", "image/avif": ".avif", "application/pdf": ".pdf" };
 const fileName = (file) => {
   const base = path.parse(file.originalname).name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40) || "image";
   return `${base}-${crypto.randomBytes(4).toString("hex")}${ALLOWED[file.mimetype]}`;
@@ -193,7 +213,7 @@ const upload = multer({
     ? multer.memoryStorage()
     : multer.diskStorage({ destination: UPLOAD_DIR, filename: (_req, file, cb) => cb(null, fileName(file)) }),
   limits: { fileSize: 4 * 1024 * 1024, files: 20 },
-  fileFilter: (_req, file, cb) => cb(ALLOWED[file.mimetype] ? null : new HttpError(400, "Only JPG, PNG, WebP, GIF or AVIF images"), !!ALLOWED[file.mimetype]),
+  fileFilter: (_req, file, cb) => cb(ALLOWED[file.mimetype] ? null : new HttpError(400, "Only images (JPG, PNG, WebP, GIF, AVIF) or PDF files"), !!ALLOWED[file.mimetype]),
 });
 
 r.post("/uploads", upload.array("files", 20), ah(async (req, res) => {

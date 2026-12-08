@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getProperty } from "@/lib/api";
+import { getContent, getProperty } from "@/lib/api";
 import { PropCard } from "@/components/Cards";
 import { Gallery } from "@/components/Widgets";
 import { PropertyEnquiry } from "@/components/Forms";
-import { SITE } from "@/lib/site";
+import { telOf } from "@/lib/content";
 import { gbp, holdingDeposit, tenancyDeposit } from "@/lib/fees";
 
 type Params = Promise<{ slug: string }>;
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function PropertyPage({ params }: { params: Params }) {
-  const p = await getProperty((await params).slug);
+  const [p, { site }] = await Promise.all([getProperty((await params).slug), getContent("site")]);
   if (!p) notFound();
   const isLet = p.status === "let";
 
@@ -74,7 +74,7 @@ export default async function PropertyPage({ params }: { params: Params }) {
               <span className="kicker">{isLet ? "Register interest" : "Schedule a viewing"}</span>
               <h3>{isLet ? "Looking for something similar?" : "Arrange a private viewing"}</h3>
               <p className="s">Contact our team to receive detailed information or arrange a viewing at your convenience.</p>
-              <a href={SITE.tel} className="btn solid block">Call {SITE.phone}</a>
+              <a href={telOf(site.contact.phone)} className="btn solid block">Call {site.contact.phone}</a>
               <div className="or">or send an enquiry</div>
               <PropertyEnquiry slug={p.slug} title={p.title} fullAddress={p.fullAddress} isLet={isLet} />
             </aside>

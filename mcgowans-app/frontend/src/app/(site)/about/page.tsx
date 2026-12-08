@@ -1,86 +1,64 @@
 /* eslint-disable @next/next/no-img-element */
-import Link from "next/link";
 import type { Metadata } from "next";
+import { getContent } from "@/lib/api";
+import { PageHero } from "@/components/PageHero";
+import { Split } from "@/components/Split";
 import { Reviews } from "@/components/Widgets";
 import { Newsletter } from "@/components/Forms";
 
 export const metadata: Metadata = { title: "About Us" };
 
-const REVIEWS = [
-  { quote: "Real client review goes here — ideally from a long-standing tenant.", cite: "Client name · Tenant" },
-  { quote: "Real client review goes here — ideally from a landlord you manage for.", cite: "Client name · Landlord" },
-  { quote: "Real client review goes here — e.g. from a council or housing association partner.", cite: "Client name · Partner" },
-];
-
-export default function About() {
+export default async function About() {
+  const { about: c } = await getContent("about");
+  const reviews = c.reviews.items.filter((r) => r.quote.trim());
   return (
     <>
-      <div className="phero">
-        <img className="bg cover" src="/img/london/trafalgar-square.webp" alt="" />
-        <div className="wrap">
-          <div className="crumbs"><Link href="/">Home</Link> / <b>About us</b></div>
-          <h1>Real estate specialists</h1>
-          <p>A family-run property services company, rooted in North West London.</p>
-        </div>
-      </div>
+      <PageHero crumb="About us" hero={c.hero} />
+      <Split s={c.story} />
+      <Split s={c.local} dark />
 
-      <div className="split">
-        <div className="img"><img className="cover" src="/img/london/tower-bridge.webp" alt="" /></div>
-        <div className="txt rv">
-          <span className="kicker">Our story</span>
-          <h2>Three decades in the neighbourhood</h2>
-          <p>William McGowan Lettings Ltd is a well-established, family-run property services company based in North West London. Founded 29 years ago by our Director and Owner, William McGowan, the business has built a reputation for professionalism, integrity and exceptional local expertise.</p>
-        </div>
-      </div>
-      <div className="split dark rev">
-        <div className="img"><img className="cover" src="/img/london/tottenham.webp" alt="" /></div>
-        <div className="txt rv">
-          <span className="kicker">Local expertise</span>
-          <h2>We live where we work</h2>
-          <p>Our sales, lettings and property management team all live within the communities we serve, and have been managing properties — both from our own portfolio and on behalf of other landlords — for over 30 years.</p>
-          <p>With a combined industry experience of more than 70 years, we offer unrivalled knowledge of North West London, helping clients make informed property decisions with confidence.</p>
-        </div>
-      </div>
-
-      <section>
-        <div className="wrap center">
-          <div className="orn kicker rv">Why choose McGowans</div>
-          <h2 className="h2 rv" style={{ marginTop: 20, maxWidth: 820, marginLeft: "auto", marginRight: "auto" }}>Finding the right home is about more than just a property</h2>
-          <div className="why5" style={{ textAlign: "left" }}>
-            <div className="w rv"><span className="n">01</span><h3>Local expertise</h3><p>Extensive knowledge of the North West London rental market — for tenants and landlords alike.</p></div>
-            <div className="w rv"><span className="n">02</span><h3>Carefully selected properties</h3><p>Quality homes offering comfort, convenience and excellent value.</p></div>
-            <div className="w rv"><span className="n">03</span><h3>Personal service</h3><p>Honest advice, clear communication and support throughout.</p></div>
-            <div className="w rv"><span className="n">04</span><h3>Fast &amp; efficient lettings</h3><p>An experienced team ensuring a smooth, stress-free experience.</p></div>
-            <div className="w rv"><span className="n">05</span><h3>Trusted by landlords &amp; tenants</h3><p>Lasting relationships built on professionalism and transparency.</p></div>
+      {c.why.items.length > 0 && (
+        <section>
+          <div className="wrap center">
+            <div className="orn kicker rv">{c.why.kicker}</div>
+            <h2 className="h2 rv" style={{ marginTop: 20, maxWidth: 820, marginLeft: "auto", marginRight: "auto" }}>{c.why.title}</h2>
+            <div className="why5" style={{ textAlign: "left" }}>
+              {c.why.items.map((w, i) => <div className="w rv" key={i}><span className="n">{String(i + 1).padStart(2, "0")}</span><h3>{w.title}</h3><p>{w.text}</p></div>)}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section style={{ background: "var(--linen)" }}>
-        <div className="wrap center">
-          <div className="orn kicker rv">Our team</div>
-          <h2 className="h2 rv" style={{ marginTop: 20 }}>Meet the people behind McGowans</h2>
-          <div className="team" style={{ textAlign: "left" }}>
-            <div className="member rv"><div className="ph">Photo</div><h3>William McGowan</h3><span>Director &amp; Owner</span></div>
-            <div className="member rv"><div className="ph">Photo</div><h3>Team member</h3><span>Lettings</span></div>
-            <div className="member rv"><div className="ph">Photo</div><h3>Team member</h3><span>Property management</span></div>
-            <div className="member rv"><div className="ph">Photo</div><h3>Team member</h3><span>Maintenance</span></div>
+      {c.team.members.length > 0 && (
+        <section style={{ background: "var(--linen)" }}>
+          <div className="wrap center">
+            <div className="orn kicker rv">{c.team.kicker}</div>
+            <h2 className="h2 rv" style={{ marginTop: 20 }}>{c.team.title}</h2>
+            <div className="team" style={{ textAlign: "left" }}>
+              {c.team.members.map((m, i) => (
+                <div className="member rv" key={i}>
+                  {m.photo ? <div className="ph has"><img className="cover" src={m.photo} alt={m.name} /></div> : <div className="ph">Photo</div>}
+                  <h3>{m.name}</h3><span>{m.role}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="dark-sec dark">
-        <div className="wrap center">
-          <div className="orn kicker rv">Client stories</div>
-          <h2 className="h2 rv" style={{ marginTop: 20 }}>What our residents say</h2>
-          <Reviews items={REVIEWS} />
-          <span className="todo">Placeholder — add real reviews</span>
-        </div>
-      </section>
+      {reviews.length > 0 && (
+        <section className="dark-sec dark">
+          <div className="wrap center">
+            <div className="orn kicker rv">{c.reviews.kicker}</div>
+            <h2 className="h2 rv" style={{ marginTop: 20 }}>{c.reviews.title}</h2>
+            <Reviews items={reviews} />
+          </div>
+        </section>
+      )}
 
       <div className="news">
         <div className="wrap">
-          <div><h2>Stay informed on new properties</h2><p>Be the first to hear when new rooms, flats and houses become available.</p></div>
+          <div><h2>{c.newsletter.title}</h2><p>{c.newsletter.text}</p></div>
           <Newsletter />
         </div>
       </div>
