@@ -14,7 +14,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
   return (
     <>
       <div className="phero">
-        <img className="bg cover" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2000&q=70" alt="" />
+        <img className="bg cover" src="/img/london/regent-street-quadrant.webp" alt="" />
         <div className="wrap">
           <div className="crumbs"><Link href="/">Home</Link> / <b>Contact</b></div>
           <h1>Get in touch</h1>

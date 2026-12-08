@@ -16,7 +16,7 @@ export default function About() {
   return (
     <>
       <div className="phero">
-        <img className="bg cover" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=2000&q=70" alt="" />
+        <img className="bg cover" src="/img/london/trafalgar-square.webp" alt="" />
         <div className="wrap">
           <div className="crumbs"><Link href="/">Home</Link> / <b>About us</b></div>
           <h1>Real estate specialists</h1>
@@ -25,7 +25,7 @@ export default function About() {
       </div>
 
       <div className="split">
-        <div className="img"><img className="cover" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1400&q=80" alt="" /></div>
+        <div className="img"><img className="cover" src="/img/london/tower-bridge.webp" alt="" /></div>
         <div className="txt rv">
           <span className="kicker">Our story</span>
           <h2>Three decades in the neighbourhood</h2>
@@ -33,7 +33,7 @@ export default function About() {
         </div>
       </div>
       <div className="split dark rev">
-        <div className="img"><img className="cover" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1400&q=80" alt="" /></div>
+        <div className="img"><img className="cover" src="/img/london/tottenham.webp" alt="" /></div>
         <div className="txt rv">
           <span className="kicker">Local expertise</span>
           <h2>We live where we work</h2>

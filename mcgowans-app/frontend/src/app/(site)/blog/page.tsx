@@ -14,7 +14,7 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ t
   return (
     <>
       <div className="phero">
-        <img className="bg cover" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=2000&q=70" alt="" />
+        <img className="bg cover" src="/img/london/trafalgar-fountain.webp" alt="" />
         <div className="wrap">
           <div className="crumbs"><Link href="/">Home</Link> / <b>Journal</b></div>
           <h1>The McGowans journal</h1>

@@ -6,9 +6,9 @@ import { HeroSlider } from "@/components/Widgets";
 import { SITE } from "@/lib/site";
 
 const HERO = [
-  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2200&q=80",
-  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=2200&q=80",
-  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=2200&q=80",
+  "/img/london/regent-street.webp",
+  "/img/london/city-skyline.webp",
+  "/img/london/greenwich.webp",
 ];
 
 export default async function Home() {

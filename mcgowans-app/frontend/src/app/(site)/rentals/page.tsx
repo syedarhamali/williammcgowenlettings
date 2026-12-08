@@ -18,7 +18,7 @@ export default async function Rentals({ searchParams }: { searchParams: SP }) {
   return (
     <>
       <div className="phero">
-        <img className="bg cover" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=2000&q=70" alt="" />
+        <img className="bg cover" src="/img/london/regent-street-crowds.webp" alt="" />
         <div className="wrap">
           <div className="crumbs"><Link href="/">Home</Link> / <b>Rental properties</b></div>
           <h1>Rental properties</h1>

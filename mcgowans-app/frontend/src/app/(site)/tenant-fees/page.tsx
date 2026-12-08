@@ -27,7 +27,7 @@ export default function TenantFees() {
   return (
     <>
       <div className="phero">
-        <img className="bg cover" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=2000&q=70" alt="" />
+        <img className="bg cover" src="/img/london/british-museum.webp" alt="" />
         <div className="wrap">
           <div className="crumbs"><Link href="/">Home</Link> / <b>Tenant fees</b></div>
           <h1>Tenant fees</h1>
