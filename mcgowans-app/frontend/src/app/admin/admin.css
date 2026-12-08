@@ -188,3 +188,78 @@
 @media (max-width:700px){.ce-fields{grid-template-columns:1fr}.ce-day{grid-template-columns:1fr 1fr;row-gap:4px}.ce-day span{display:none}}
 .login .recaptcha-note{font-size:.72rem;color:#6b6b6b}
 .login .recaptcha-note a{text-decoration:underline}
+
+/* Side-by-side live preview */
+.ce-split{display:grid;grid-template-columns:minmax(0,900px);gap:20px;align-items:start}
+.ce-split.with-preview{grid-template-columns:minmax(380px,1fr) minmax(420px,1.15fr)}
+.ce-main{display:grid;gap:16px;min-width:0}
+.ce-preview{position:sticky;top:16px;height:calc(100vh - 32px)}
+.lp{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.lp-bar{display:flex;align-items:center;gap:6px;padding:8px;border-bottom:1px solid var(--bd);background:#faf9f6}
+.lp-bar select{width:auto;flex:1;min-width:0;padding:5px 8px;font-size:.82rem}
+.lp-path{flex:1;font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+.lp-dev{display:flex;border:1px solid var(--bd);border-radius:6px;overflow:hidden}
+.lp-dev button{border:0;background:#fff;padding:5px 9px;cursor:pointer;font-size:.8rem;display:flex;gap:5px;align-items:center}
+.lp-dev button span{text-transform:capitalize}
+.lp-dev button.on{background:var(--night);color:#fff}
+.lp-status{font-size:.74rem;color:var(--muted);padding:5px 10px;border-bottom:1px solid var(--bd);background:#fffdf3}
+.lp-box{flex:1;position:relative;overflow:hidden;background:#e9e6e0;display:flex;justify-content:center}
+.lp-scale{transform-origin:top center;flex-shrink:0;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.lp-scale iframe{border:0;display:block;background:#fff}
+@media (max-width:1100px){.ce-split.with-preview{grid-template-columns:1fr}.ce-preview{position:static;height:75vh}}
+@media (max-width:1400px){.lp-dev button span{display:none}}
+.with-preview .form{grid-template-columns:1fr}
+.with-preview .form .sticky{position:static}
+
+/* Collapsible sidebar */
+.adm{transition:grid-template-columns .2s}
+.adm-side .ic{width:20px;text-align:center;flex-shrink:0}
+.adm-side .brand-row{display:flex;align-items:center}
+.adm-side .collapse-btn{margin-top:8px;color:rgba(255,255,255,.5)}
+.adm-side .who{margin-top:auto}
+.adm.collapsed{grid-template-columns:68px 1fr}
+.adm.collapsed .adm-side{padding:20px 10px;overflow:visible}
+.adm.collapsed .adm-side .t{display:none}
+.adm.collapsed .adm-side a,.adm.collapsed .adm-side button.navbtn{justify-content:center;padding:10px 0;position:relative}
+.adm.collapsed .adm-side .brand{padding:4px 0 24px;justify-content:center}
+.adm.collapsed .adm-side .brand img{height:22px;width:44px;object-fit:cover;object-position:left}
+.adm.collapsed .adm-side .pill{position:absolute;top:2px;right:2px;font-size:.62rem;padding:0 5px}
+.adm.collapsed .adm-side .collapse-btn{margin-top:auto}
+@media (max-width:1000px){.adm.collapsed{grid-template-columns:1fr}.adm.collapsed .adm-side .t{display:inline}.adm.collapsed .adm-side{padding:24px 16px}.adm.collapsed .adm-side a,.adm.collapsed .adm-side button.navbtn{justify-content:flex-start;padding:10px 12px}.adm-side .collapse-btn{display:none}}
+
+/* Sign-in page (modern) */
+.adm.login{grid-template-columns:minmax(0,1.15fr) minmax(420px,1fr);background:#fff;min-height:100vh}
+.login-art{padding:44px 52px}
+.login-art>img.bg{opacity:.55;transform:scale(1.03);animation:li-pan 30s ease-in-out infinite alternate}
+@keyframes li-pan{to{transform:scale(1.1) translateX(-2%)}}
+.login-art::after{background:linear-gradient(160deg,rgba(28,28,28,.15) 0%,rgba(28,28,28,.55) 55%,rgba(20,20,20,.92) 100%)}
+.login-quote{display:grid;gap:18px;max-width:520px}
+.login-quote .chip-y{justify-self:start;background:var(--yellow);color:var(--night);font:500 .68rem var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+.login-quote blockquote{font-size:clamp(2.2rem,3.4vw,3.4rem)}
+.login-quote ul{list-style:none;display:grid;gap:8px;color:rgba(255,255,255,.82);font-size:.95rem}
+.login-quote li{display:flex;gap:10px;align-items:center}
+.login-quote li::before{content:"";width:18px;height:2px;background:var(--yellow)}
+.login-pane{background:radial-gradient(circle at 80% 0%,#fff8d6 0,#fff 45%)}
+.login .box{max-width:400px;gap:20px}
+.login h1{font:500 2.1rem/1.15 var(--sans);letter-spacing:-.02em;margin:0}
+.login p.s{margin-top:6px;font-size:.95rem}
+.li-fld{display:grid;gap:7px}
+.li-fld label{font-size:.82rem;font-weight:500;color:#333}
+.li-input{display:flex;align-items:center;gap:10px;border:1.5px solid var(--bd);border-radius:12px;padding:0 6px 0 14px;background:#fff;transition:.15s}
+.li-input:focus-within{border-color:var(--night);box-shadow:0 0 0 4px rgba(249,221,75,.45)}
+.adm .li-input input{border:0;box-shadow:none;padding:14px 0;font-size:1rem;flex:1;min-width:0;background:transparent}
+.adm .li-input input:focus{box-shadow:none}
+.li-ic{width:20px;height:20px;fill:none;stroke:#8a8a8a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.li-input:focus-within>.li-ic{stroke:var(--night)}
+.li-eye{border:0;background:none;cursor:pointer;width:40px;height:40px;border-radius:10px;display:grid;place-items:center}
+.li-eye:hover{background:#f3f1ec}
+.li-eye:focus-visible{outline:2px solid var(--night)}
+.li-caps{font-size:.78rem;color:#9a6b00;background:#fff6d6;padding:4px 10px;border-radius:6px;justify-self:start}
+.li-submit{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border:0;border-radius:12px;background:var(--night);color:#fff;font:500 1rem var(--sans);cursor:pointer;transition:.15s}
+.li-submit:hover{background:#000;transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
+.li-submit:disabled{opacity:.75;cursor:wait;transform:none;box-shadow:none}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.li-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem;color:#8a8a8a}
+@media (max-width:860px){.adm.login{grid-template-columns:1fr}.login-pane{padding:32px 20px}}
+@media (prefers-reduced-motion:reduce){.login-art>img.bg{animation:none}}

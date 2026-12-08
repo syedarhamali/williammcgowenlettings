@@ -187,14 +187,26 @@ const contentKey = (k) => {
 };
 r.get("/content/:key", ah(async (req, res) => {
   const row = await Content.findOne({ key: contentKey(req.params.key) }).lean();
-  res.json({ key: req.params.key, data: row?.data ?? {}, updatedAt: row?.updatedAt ?? null, updatedBy: row?.updatedBy ?? null });
+  res.json({ key: req.params.key, data: row?.data ?? {}, draft: row?.draft ?? null, draftAt: row?.draftAt ?? null, updatedAt: row?.updatedAt ?? null, updatedBy: row?.updatedBy ?? null });
+}));
+
+// Live preview: store unsaved edits as a draft (visible only to signed-in admins).
+r.put("/content/:key/draft", ah(async (req, res) => {
+  const data = req.body?.data;
+  if (!data || typeof data !== "object" || Array.isArray(data)) throw new HttpError(400, "Content must be an object");
+  await Content.updateOne({ key: contentKey(req.params.key) }, { draft: data, draftAt: new Date() }, { upsert: true });
+  res.json({ ok: true });
+}));
+r.delete("/content/:key/draft", ah(async (req, res) => {
+  await Content.updateOne({ key: contentKey(req.params.key) }, { draft: null, draftAt: null });
+  res.json({ ok: true });
 }));
 r.put("/content/:key", ah(async (req, res) => {
   const data = req.body?.data;
   if (!data || typeof data !== "object" || Array.isArray(data)) throw new HttpError(400, "Content must be an object");
   const row = await Content.findOneAndUpdate(
     { key: contentKey(req.params.key) },
-    { data, updatedBy: req.user.email },
+    { data, updatedBy: req.user.email, draft: null, draftAt: null },
     { upsert: true, new: true, setDefaultsOnInsert: true },
   ).lean();
   res.json({ key: row.key, data: row.data, updatedAt: row.updatedAt, updatedBy: row.updatedBy });

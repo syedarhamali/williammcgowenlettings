@@ -2,7 +2,7 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { Property, Post, Enquiry, Subscriber, Content } from "../models.js";
-import { ah, isEmail, HttpError } from "../lib.js";
+import { ah, isEmail, HttpError, isPreview } from "../lib.js";
 import { requireRecaptcha, recaptchaEnabled } from "../recaptcha.js";
 
 const r = Router();
@@ -34,7 +34,7 @@ r.get("/properties", ah(async (req, res) => {
 }));
 
 r.get("/properties/:slug", ah(async (req, res) => {
-  const p = await Property.findOne({ slug: req.params.slug, published: true });
+  const p = await Property.findOne({ slug: req.params.slug, ...(isPreview(req) ? {} : { published: true }) });
   if (!p) throw new HttpError(404, "Property not found");
   // Similar: same area first, available before let
   const others = await Property.find({ published: true, _id: { $ne: p._id } }).sort({ status: 1, sortOrder: 1 });
@@ -51,7 +51,7 @@ r.get("/posts", ah(async (req, res) => {
 }));
 
 r.get("/posts/:slug", ah(async (req, res) => {
-  const p = await Post.findOne({ ...livePosts(), slug: req.params.slug });
+  const p = await Post.findOne({ ...(isPreview(req) ? {} : livePosts()), slug: req.params.slug });
   if (!p) throw new HttpError(404, "Post not found");
   const more = await Post.find({ ...livePosts(), _id: { $ne: p._id } }).sort({ publishedAt: -1 }).limit(3).select(POST_LIST_FIELDS);
   res.json({ ...p.toJSON(), more });
@@ -65,7 +65,12 @@ r.get("/recaptcha", (_req, res) => res.json({ enabled: recaptchaEnabled() }));
 r.get("/content", ah(async (req, res) => {
   const keys = String(req.query.keys || "").split(",").map((k) => k.trim()).filter((k) => /^[a-z][a-z0-9-]{0,40}$/.test(k)).slice(0, 10);
   const rows = keys.length ? await Content.find({ key: { $in: keys } }).lean() : [];
-  res.json(Object.fromEntries(keys.map((k) => [k, rows.find((r) => r.key === k)?.data ?? {}])));
+  const preview = isPreview(req); // signed-in admin's live preview sees unsaved drafts
+  if (preview) res.set("Cache-Control", "no-store");
+  res.json(Object.fromEntries(keys.map((k) => {
+    const row = rows.find((r) => r.key === k);
+    return [k, (preview && row?.draft) || row?.data || {}];
+  })));
 }));
 
 /* ---------- Forms ---------- */

@@ -4,17 +4,22 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { api, uploadImages, ago } from "@/lib/admin";
-import { DAYS, DEFAULTS, mergeContent, type ContentKey, type Field, type PageDef, type Week } from "@/lib/content";
+import { DAYS, DEFAULTS, PAGES, mergeContent, type ContentKey, type Field, type PageDef, type Week } from "@/lib/content";
 import { hourRows } from "@/lib/hours";
 import { ImageList, SingleImage } from "./Images";
 import { PageHead, Toggle, useAdmin } from "./Shell";
+import { LivePreview, usePreviewCookie } from "./LivePreview";
+import { usePreviewPanel } from "./usePreviewPanel";
 
 type Obj = Record<string, unknown>;
-type Saved = { data: Obj; updatedAt: string | null; updatedBy: string | null };
+type Saved = { data: Obj; draft?: Obj | null; updatedAt: string | null; updatedBy: string | null };
 
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 const emptyFor = (fields: Field[]): Obj =>
   Object.fromEntries(fields.map((f) => [f.key, f.type === "list" || f.type === "images" ? [] : f.type === "hours" ? DAYS.map(() => ({ closed: true, open: "", close: "" })) : ""]));
+
+/** Pages that can be previewed (for site-wide settings you can pick which one). */
+const PREVIEW_PATHS = PAGES.filter((p) => p.path).map((p) => ({ label: p.title, path: p.path! }));
 
 export function ContentEditor({ page }: { page: PageDef }) {
   const { notify } = useAdmin();
@@ -23,13 +28,23 @@ export function ContentEditor({ page }: { page: PageDef }) {
   const [meta, setMeta] = useState<{ updatedAt: string | null; updatedBy: string | null }>({ updatedAt: null, updatedBy: null });
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [version, setVersion] = useState(0);
+  const [syncing, setSyncing] = useState(false);
+  const [showPreview, togglePreview] = usePreviewPanel();
+  const [previewPath, setPreviewPath] = useState(page.path ?? (page.key === "site" ? "/contact" : "/"));
   const original = useRef<Obj | null>(null);
+  const draftTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  usePreviewCookie();
 
   useEffect(() => {
     api<Saved>(`/admin/content/${page.key}`).then((r) => {
-      const merged = mergeContent(clone(defaults), r.data);
-      original.current = clone(merged);
-      setData(merged);
+      const saved = mergeContent(clone(defaults), r.data);
+      original.current = clone(saved);
+      if (r.draft) {
+        setData(mergeContent(clone(defaults), r.draft));
+        setDirty(true);
+        notify("Restored your unsaved changes from earlier");
+      } else setData(saved);
       setMeta({ updatedAt: r.updatedAt, updatedBy: r.updatedBy });
     }).catch((e) => notify(e.message, true));
   }, [page.key]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -41,17 +56,41 @@ export function ContentEditor({ page }: { page: PageDef }) {
     return () => removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  const setSection = (sk: string, v: Obj) => { setData((d) => ({ ...d!, [sk]: v })); setDirty(true); };
+  // Live preview: push unsaved edits as a draft shortly after typing stops, then refresh the preview.
+  const queueDraft = (next: Obj) => {
+    clearTimeout(draftTimer.current);
+    draftTimer.current = setTimeout(async () => {
+      setSyncing(true);
+      try { await api(`/admin/content/${page.key}/draft`, { method: "PUT", body: { data: next } }); setVersion((v) => v + 1); }
+      catch { /* preview only — ignore */ }
+      finally { setSyncing(false); }
+    }, 700);
+  };
+  useEffect(() => () => clearTimeout(draftTimer.current), []);
+
+  const setSection = (sk: string, v: Obj) => {
+    setData((d) => { const next = { ...d!, [sk]: v }; queueDraft(next); return next; });
+    setDirty(true);
+  };
+
+  const discard = async () => {
+    clearTimeout(draftTimer.current);
+    setData(clone(original.current!)); setDirty(false);
+    await api(`/admin/content/${page.key}/draft`, { method: "DELETE" }).catch(() => {});
+    setVersion((v) => v + 1);
+  };
 
   const save = async () => {
     if (!data) return;
+    clearTimeout(draftTimer.current);
     setBusy(true);
     try {
       const r = await api<Saved>(`/admin/content/${page.key}`, { method: "PUT", body: { data } });
       original.current = clone(data);
       setMeta({ updatedAt: r.updatedAt, updatedBy: r.updatedBy });
       setDirty(false);
-      notify(page.path ? "Saved — the page is updated" : "Saved — updated across the site");
+      setVersion((v) => v + 1);
+      notify(page.path ? "Saved — the page is live" : "Saved — updated across the site");
     } catch (e) { notify((e as Error).message, true); }
     finally { setBusy(false); }
   };
@@ -62,28 +101,40 @@ export function ContentEditor({ page }: { page: PageDef }) {
     <>
       <PageHead title={page.title} sub={meta.updatedAt ? `Last saved ${ago(meta.updatedAt)}${meta.updatedBy ? ` by ${meta.updatedBy}` : ""}` : "Showing the original content — not edited yet."}>
         <Link href="/admin/content" className="b">All pages</Link>
-        {page.path && <a href={page.path} target="_blank" rel="noopener" className="b">View page ↗</a>}
-        {dirty && <button className="b" onClick={() => { setData(clone(original.current!)); setDirty(false); }}>Discard changes</button>}
-        <button className="b y" onClick={save} disabled={busy || !dirty}>{busy ? "Saving…" : dirty ? "Save changes" : "Saved"}</button>
+        {!showPreview && <button className="b" onClick={() => togglePreview(true)}>Show live preview</button>}
+        {dirty && <button className="b" onClick={discard}>Discard changes</button>}
+        <button className="b y" onClick={save} disabled={busy || !dirty}>{busy ? "Saving…" : dirty ? "Save & publish" : "Saved"}</button>
       </PageHead>
       <p className="sub" style={{ color: "#6b6b6b", marginTop: -12, marginBottom: 20 }}>{page.description}</p>
 
-      <div style={{ display: "grid", gap: 16, maxWidth: 900 }}>
-        {page.sections.map((s) => (
-          <details key={s.key} className="card ce-sec" open={page.sections.length <= 3}>
-            <summary><h2>{s.title}</h2><span className="m">{s.fields.length} field{s.fields.length === 1 ? "" : "s"}</span></summary>
-            <div className="ce-body">
-              {s.hint && <p className="hint">{s.hint}</p>}
-              <Fields fields={s.fields} value={(data[s.key] as Obj) ?? {}} onChange={(v) => setSection(s.key, v)} idPrefix={s.key} />
-            </div>
-          </details>
-        ))}
+      <div className={`ce-split ${showPreview ? "with-preview" : ""}`}>
+        <div className="ce-main">
+          {page.sections.map((s) => (
+            <details key={s.key} className="card ce-sec" open={page.sections.length <= 3}>
+              <summary><h2>{s.title}</h2><span className="m">{s.fields.length} field{s.fields.length === 1 ? "" : "s"}</span></summary>
+              <div className="ce-body">
+                {s.hint && <p className="hint">{s.hint}</p>}
+                <Fields fields={s.fields} value={(data[s.key] as Obj) ?? {}} onChange={(v) => setSection(s.key, v)} idPrefix={s.key} />
+              </div>
+            </details>
+          ))}
+        </div>
+        {showPreview && (
+          <aside className="ce-preview">
+            <LivePreview
+              path={previewPath} version={version}
+              status={syncing ? "Updating preview…" : dirty ? "Previewing unsaved changes — visitors still see the saved version" : "Showing the live page"}
+              paths={page.key === "site" ? PREVIEW_PATHS : undefined} onPathChange={setPreviewPath}
+              onClose={() => togglePreview(false)}
+            />
+          </aside>
+        )}
       </div>
       {dirty && (
         <div className="ce-bar">
-          <span>You have unsaved changes</span>
-          <button className="b" onClick={() => { setData(clone(original.current!)); setDirty(false); }}>Discard</button>
-          <button className="b y" onClick={save} disabled={busy}>{busy ? "Saving…" : "Save changes"}</button>
+          <span>Unsaved changes — shown in the preview only</span>
+          <button className="b" onClick={discard}>Discard</button>
+          <button className="b y" onClick={save} disabled={busy}>{busy ? "Saving…" : "Save & publish"}</button>
         </div>
       )}
     </>

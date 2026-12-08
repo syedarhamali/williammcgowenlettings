@@ -7,6 +7,8 @@ import { renderMarkdown } from "@/lib/markdown";
 import type { Post } from "@/lib/types";
 import { SingleImage } from "./Images";
 import { PageHead, Toggle, useAdmin } from "./Shell";
+import { LivePreview, usePreviewCookie } from "./LivePreview";
+import { usePreviewPanel } from "./usePreviewPanel";
 
 type Draft = { title: string; slug: string; excerpt: string; content: string; coverImage: string; author: string; tags: string; published: boolean; publishedAt: string };
 
@@ -33,6 +35,9 @@ export function PostForm({ initial }: { initial?: Post }) {
   const [tab, setTab] = useState<"write" | "preview">("write");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [version, setVersion] = useState(0);
+  const [showPreview, togglePreview] = usePreviewPanel();
+  usePreviewCookie();
   const ta = useRef<HTMLTextAreaElement>(null);
   const imgInput = useRef<HTMLInputElement>(null);
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((x) => ({ ...x, [k]: v }));
@@ -63,6 +68,7 @@ export function PostForm({ initial }: { initial?: Post }) {
         ? await api<Post>(`/admin/posts/${initial.id}`, { method: "PUT", body })
         : await api<Post>("/admin/posts", { body });
       setD(fromPost(saved));
+      setVersion((v) => v + 1);
       notify(saved.published ? "Saved — published" : "Draft saved");
       if (!initial) router.replace(`/admin/posts/${saved.id}`);
     } catch (e) { setErr((e as Error).message); }
@@ -72,6 +78,7 @@ export function PostForm({ initial }: { initial?: Post }) {
   return (
     <form onSubmit={(e) => { e.preventDefault(); save(); }}>
       <PageHead title={initial ? "Edit post" : "New post"} sub={initial ? `/blog/${initial.slug}` : "Write an article for the McGowans journal."}>
+        {!showPreview && <button type="button" className="b" onClick={() => togglePreview(true)}>Show preview</button>}
         <Link href="/admin/posts" className="b">Cancel</Link>
         {initial?.published && <a href={`/blog/${initial.slug}`} target="_blank" rel="noopener" className="b">View ↗</a>}
         {!d.published && <button type="button" className="b" disabled={busy} onClick={() => save(false)}>Save draft</button>}
@@ -79,6 +86,8 @@ export function PostForm({ initial }: { initial?: Post }) {
       </PageHead>
       {err && <div className="alert err" role="alert" style={{ marginBottom: 16 }}>{err}</div>}
 
+      <div className={`ce-split ${showPreview ? "with-preview" : ""}`}>
+        <div className="ce-main">
       <div className="form">
         <div className="col">
           <div className="card pad" style={{ display: "grid", gap: 14 }}>
@@ -127,6 +136,13 @@ export function PostForm({ initial }: { initial?: Post }) {
             <div className="fld"><label htmlFor="slug">URL slug</label><input id="slug" value={d.slug} onChange={(e) => set("slug", e.target.value)} placeholder="auto from title" /></div>
           </div>
         </div>
+      </div>
+        </div>
+        {showPreview && (
+          <aside className="ce-preview">
+            <LivePreview path={initial ? `/blog/${initial.slug}` : null} version={version} status={initial ? "Shows the saved article — save to update. Drafts are visible only to you." : "Save once to see the page"} onClose={() => togglePreview(false)} />
+          </aside>
+        )}
       </div>
       <button type="submit" hidden />
     </form>

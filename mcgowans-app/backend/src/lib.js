@@ -19,6 +19,16 @@ export const cookieOpts = {
   maxAge: 7 * 24 * 3600 * 1000,
 };
 
+/** The signed-in admin for this request, or null (never throws). */
+export function optionalAuth(req) {
+  const token = req.cookies?.[COOKIE] || req.get("authorization")?.replace(/^Bearer /, "");
+  if (!token) return null;
+  try { return jwt.verify(token, SECRET); } catch { return null; }
+}
+
+/** True when a signed-in admin asked for preview (?preview=1): show drafts and unpublished items. */
+export const isPreview = (req) => req.query.preview === "1" && !!optionalAuth(req);
+
 export function requireAuth(req, res, next) {
   const token = req.cookies?.[COOKIE] || req.get("authorization")?.replace(/^Bearer /, "");
   if (!token) return res.status(401).json({ error: "Not signed in" });

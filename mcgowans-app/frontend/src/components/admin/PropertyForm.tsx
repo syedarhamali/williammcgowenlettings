@@ -6,6 +6,8 @@ import { api } from "@/lib/admin";
 import type { Property } from "@/lib/types";
 import { ImageList } from "./Images";
 import { PageHead, Toggle, useAdmin } from "./Shell";
+import { LivePreview, usePreviewCookie } from "./LivePreview";
+import { usePreviewPanel } from "./usePreviewPanel";
 
 type Draft = {
   title: string; slug: string; fullAddress: string; area: string; type: string; typeLabel: string;
@@ -29,6 +31,9 @@ export function PropertyForm({ initial }: { initial?: Property }) {
   const [d, setD] = useState<Draft>(fromProperty(initial));
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [version, setVersion] = useState(0);
+  const [showPreview, togglePreview] = usePreviewPanel();
+  usePreviewCookie();
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((x) => ({ ...x, [k]: v }));
   const txt = (k: keyof Draft) => ({ value: d[k] as string, onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => set(k, e.target.value as never) });
 
@@ -42,6 +47,7 @@ export function PropertyForm({ initial }: { initial?: Property }) {
         ? await api<Property>(`/admin/properties/${initial.id}`, { method: "PUT", body })
         : await api<Property>("/admin/properties", { body });
       setD(fromProperty(saved));
+      setVersion((v) => v + 1);
       notify(saved.published ? "Saved — live on the website" : "Saved as unpublished");
       if (!initial) router.replace(`/admin/properties/${saved.id}`);
     } catch (e) { setErr((e as Error).message); }
@@ -51,6 +57,7 @@ export function PropertyForm({ initial }: { initial?: Property }) {
   return (
     <form onSubmit={(e) => { e.preventDefault(); save(); }}>
       <PageHead title={initial ? initial.title : "New property"} sub={initial ? `/rentals/${initial.slug}` : "Add a room, flat or house to the Rentals page."}>
+        {!showPreview && <button type="button" className="b" onClick={() => togglePreview(true)}>Show preview</button>}
         <Link href="/admin/properties" className="b">Cancel</Link>
         {initial?.published && <a href={`/rentals/${initial.slug}`} target="_blank" rel="noopener" className="b">View ↗</a>}
         {!d.published && <button type="button" className="b" disabled={busy} onClick={() => save(false)}>Save draft</button>}
@@ -58,6 +65,8 @@ export function PropertyForm({ initial }: { initial?: Property }) {
       </PageHead>
       {err && <div className="alert err" role="alert" style={{ marginBottom: 16 }}>{err}</div>}
 
+      <div className={`ce-split ${showPreview ? "with-preview" : ""}`}>
+        <div className="ce-main">
       <div className="form">
         <div className="col">
           <div className="card pad" style={{ display: "grid", gap: 14 }}>
@@ -112,6 +121,13 @@ export function PropertyForm({ initial }: { initial?: Property }) {
             <div className="fld"><label htmlFor="sortOrder">Sort order</label><input id="sortOrder" type="number" {...txt("sortOrder")} /><span className="hint">Lower numbers show first.</span></div>
           </div>
         </div>
+      </div>
+        </div>
+        {showPreview && (
+          <aside className="ce-preview">
+            <LivePreview path={initial ? `/rentals/${initial.slug}` : null} version={version} status={initial ? "Shows the saved listing — save to update. Unpublished listings are visible only to you." : "Save once to see the page"} onClose={() => togglePreview(false)} />
+          </aside>
+        )}
       </div>
       <button type="submit" hidden />
     </form>

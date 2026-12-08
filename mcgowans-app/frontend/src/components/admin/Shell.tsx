@@ -25,6 +25,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    try { return typeof window !== "undefined" && localStorage.getItem("mg_sidebar") === "collapsed"; } catch { return false; }
+  });
+  const toggleCollapsed = () => setCollapsed((c) => {
+    try { localStorage.setItem("mg_sidebar", c ? "open" : "collapsed"); } catch {}
+    return !c;
+  });
   const [newEnq, setNewEnq] = useState(0);
   const [toast, setToast] = useState<{ m: string; err?: boolean } | null>(null);
   const tt = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -44,21 +51,26 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const active = (h: string) => (h === "/admin" ? path === "/admin" : path.startsWith(h));
   return (
     <AdminCtx.Provider value={{ user, notify, refreshCounts }}>
-      <div className="adm">
+      <div className={`adm ${collapsed ? "collapsed" : ""}`}>
         <aside className={`adm-side ${open ? "open" : ""}`}>
-          <Link href="/admin" className="brand"><img src="/img/mcgowans-logo.png" alt="McGowans" /><span>Admin</span></Link>
+          <div className="brand-row">
+            <Link href="/admin" className="brand" title="Dashboard"><img src="/img/mcgowans-logo.png" alt="McGowans" /><span className="t">Admin</span></Link>
+          </div>
           {NAV.map(([h, t, i]) => (
-            <Link key={h} href={h} className={active(h) ? "on" : ""} onClick={() => setOpen(false)}>
-              <span aria-hidden style={{ width: 18, textAlign: "center" }}>{i}</span>{t}
+            <Link key={h} href={h} className={active(h) ? "on" : ""} onClick={() => setOpen(false)} title={collapsed ? t : undefined}>
+              <span className="ic" aria-hidden>{i}</span><span className="t">{t}</span>
               {h === "/admin/enquiries" && newEnq > 0 && <span className="pill">{newEnq}</span>}
             </Link>
           ))}
           <div className="sep" />
-          <a href="/" target="_blank" rel="noopener"><span aria-hidden style={{ width: 18, textAlign: "center" }}>↗</span>View website</a>
-          <button className="navbtn" onClick={async () => { await api("/auth/logout", { method: "POST" }).catch(() => {}); router.replace("/admin/login"); }}>
-            <span aria-hidden style={{ width: 18, textAlign: "center" }}>⎋</span>Sign out
+          <a href="/" target="_blank" rel="noopener" title={collapsed ? "View website" : undefined}><span className="ic" aria-hidden>↗</span><span className="t">View website</span></a>
+          <button className="navbtn" title={collapsed ? "Sign out" : undefined} onClick={async () => { await api("/auth/logout", { method: "POST" }).catch(() => {}); router.replace("/admin/login"); }}>
+            <span className="ic" aria-hidden>⎋</span><span className="t">Sign out</span>
           </button>
-          <div className="who">Signed in as<br />{user.email}</div>
+          <div className="who t">Signed in as<br />{user.email}</div>
+          <button className="navbtn collapse-btn" onClick={toggleCollapsed} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
+            <span className="ic" aria-hidden>{collapsed ? "»" : "«"}</span><span className="t">Collapse sidebar</span>
+          </button>
         </aside>
         <div className="adm-main">
           <button className="b sm adm-burger" style={{ marginBottom: 14 }} onClick={() => setOpen(true)} aria-label="Open menu">☰ Menu</button>

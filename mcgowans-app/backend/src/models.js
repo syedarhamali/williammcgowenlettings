@@ -99,6 +99,9 @@ const contentSchema = new Schema({
   key: { type: String, required: true, unique: true, match: /^[a-z][a-z0-9-]{0,40}$/ },
   data: { type: Schema.Types.Mixed, default: {} },
   updatedBy: { type: String, default: null },
+  // Unsaved edits from the admin editor, shown only in the admin's live preview.
+  draft: { type: Schema.Types.Mixed, default: null },
+  draftAt: { type: Date, default: null },
 }, { ...opts, minimize: false });
 export const Content = model("Content", contentSchema);
 
