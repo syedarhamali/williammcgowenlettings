@@ -503,3 +503,6 @@ button.btn:disabled{opacity:.6;cursor:wait}
 .member .ph.has{border:0;padding:0;overflow:hidden}
 .hours-note{font-size:.85rem;color:rgba(255,255,255,.6);margin-top:8px}
 .hours-notice{margin-top:12px;padding:10px 14px;background:var(--yellow);color:var(--night);font-size:.92rem;font-weight:500}
+/* reCAPTCHA: hide the floating badge (it covers the mobile call bar) and show Google's notice in the forms instead */
+.grecaptcha-badge{visibility:hidden!important}
+.recaptcha-note{font-size:.72rem;margin-top:-6px}

@@ -3,6 +3,7 @@ import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { Property, Post, Enquiry, Subscriber, Content } from "../models.js";
 import { ah, isEmail, HttpError } from "../lib.js";
+import { requireRecaptcha, recaptchaEnabled } from "../recaptcha.js";
 
 const r = Router();
 const formLimit = rateLimit({ windowMs: 10 * 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
@@ -56,6 +57,9 @@ r.get("/posts/:slug", ah(async (req, res) => {
   res.json({ ...p.toJSON(), more });
 }));
 
+/* ---------- Spam protection status (for the admin) ---------- */
+r.get("/recaptcha", (_req, res) => res.json({ enabled: recaptchaEnabled() }));
+
 /* ---------- Editable page content ---------- */
 // Returns the saved content for one or more keys: /api/content?keys=site,home
 r.get("/content", ah(async (req, res) => {
@@ -65,7 +69,7 @@ r.get("/content", ah(async (req, res) => {
 }));
 
 /* ---------- Forms ---------- */
-r.post("/enquiries", formLimit, ah(async (req, res) => {
+r.post("/enquiries", formLimit, requireRecaptcha("enquiry"), ah(async (req, res) => {
   const b = req.body || {};
   if (b.website) return res.json({ ok: true }); // honeypot
   const name = String(b.name || "").trim().slice(0, 120);
@@ -85,7 +89,7 @@ r.post("/enquiries", formLimit, ah(async (req, res) => {
   res.status(201).json({ ok: true });
 }));
 
-r.post("/subscribers", formLimit, ah(async (req, res) => {
+r.post("/subscribers", formLimit, requireRecaptcha("subscribe"), ah(async (req, res) => {
   const email = String(req.body?.email || "").trim().toLowerCase();
   if (!isEmail(email)) throw new HttpError(400, "Please enter a valid email address");
   await Subscriber.updateOne({ email }, { $setOnInsert: { email } }, { upsert: true });

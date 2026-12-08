@@ -4,6 +4,8 @@ import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { api } from "@/lib/admin";
+import { loadRecaptcha, recaptchaToken } from "@/lib/recaptcha";
+import { RecaptchaNote } from "@/components/Forms";
 
 function LoginForm() {
   const router = useRouter();
@@ -22,12 +24,12 @@ function LoginForm() {
         </div>
       </aside>
       <div className="login-pane">
-      <form className="box" onSubmit={async (e) => {
+      <form className="box" onFocus={() => { loadRecaptcha()?.catch(() => {}); }} onSubmit={async (e) => {
         e.preventDefault();
         const v = Object.fromEntries(new FormData(e.currentTarget));
         setBusy(true); setErr("");
         try {
-          await api("/auth/login", { body: v });
+          await api("/auth/login", { body: { ...v, recaptchaToken: await recaptchaToken("login") } });
           router.replace(next && next.startsWith("/admin") ? next : "/admin");
         } catch (e) { setErr((e as Error).message); setBusy(false); }
       }}>
@@ -40,6 +42,7 @@ function LoginForm() {
         <div className="fld"><label htmlFor="password">Password</label><input id="password" name="password" type="password" autoComplete="current-password" required /></div>
         <button className="b pri" type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
         <Link href="/" className="back">← Back to website</Link>
+        <RecaptchaNote />
       </form>
       </div>
     </div>
