@@ -14,7 +14,7 @@ const NAV: [string, string, string][] = [
   ["/admin", "Dashboard", "▦"],
   ["/admin/content", "Website content", "▤"],
   ["/admin/properties", "Properties", "⌂"],
-  ["/admin/posts", "Journal", "✎"],
+  ["/admin/posts", "Blog", "✎"],
   ["/admin/enquiries", "Enquiries", "✉"],
   ["/admin/subscribers", "Subscribers", "☰"],
   ["/admin/settings", "Settings", "⚙"],

@@ -13,7 +13,7 @@ export default function ContentIndex() {
   }, []);
   return (
     <>
-      <PageHead title="Website content" sub="Edit the text, photos and documents on every page. Properties and journal posts have their own sections." />
+      <PageHead title="Website content" sub="Edit the text, photos and documents on every page. Properties and blog posts have their own sections." />
       <div className="ce-grid">
         {PAGES.map((p) => (
           <Link key={p.key} href={`/admin/content/${p.key}`} className={`card pad ce-card ${p.key === "site" ? "site" : ""}`}>

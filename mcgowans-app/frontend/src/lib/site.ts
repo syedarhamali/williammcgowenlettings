@@ -5,7 +5,7 @@ export const NAV: [href: string, label: string][] = [
   ["/", "Home"],
   ["/about", "About Us"],
   ["/rentals", "Rentals"],
-  ["/blog", "Journal"],
+  ["/blog", "Blog"],
   ["/contact", "Contact"],
 ];
 

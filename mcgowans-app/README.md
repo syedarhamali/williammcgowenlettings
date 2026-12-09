@@ -22,17 +22,17 @@ Open http://localhost:3000. For the admin panel, go to http://localhost:3000/adm
 
 ## Website pages
 
-- `/` home: hero slider, search bar, featured available homes and latest journal posts
+- `/` home: hero slider, search bar, featured available homes and latest blog posts
 - `/rentals`: filters (area, type, beds, availability, sort) kept in the URL
 - `/rentals/[slug]`: gallery with lightbox, key facts, map, and a viewing-request form
-- `/blog` and `/blog/[slug]`: the journal, with tag filters
+- `/blog` and `/blog/[slug]`: the blog, with tag filters
 - `/about`, `/contact`: the contact form and newsletter sign-up save to the database
 
 ## Admin panel (`/admin`)
 
 - **Dashboard**: counts, plus the latest enquiries
 - **Properties**: add, edit and delete listings; upload and reorder photos (the first photo is the cover); publish or unpublish; mark as let; feature on the home page
-- **Journal**: write posts in Markdown with a toolbar and preview; add a cover image and tags; save drafts; publish now or schedule for a future date
+- **Blog**: write posts in Markdown with a toolbar and preview; add a cover image and tags; save drafts; publish now or schedule for a future date
 - **Enquiries**: an inbox of contact and viewing requests, with read, archive and delete
 - **Subscribers**: the newsletter list, with CSV export
 - **Settings**: change your password and add or remove admin users

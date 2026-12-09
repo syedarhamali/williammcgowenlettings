@@ -77,7 +77,7 @@ export function PostForm({ initial }: { initial?: Post }) {
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); save(); }}>
-      <PageHead title={initial ? "Edit post" : "New post"} sub={initial ? `/blog/${initial.slug}` : "Write an article for the McGowans journal."}>
+      <PageHead title={initial ? "Edit post" : "New post"} sub={initial ? `/blog/${initial.slug}` : "Write an article for the McGowans blog."}>
         {!showPreview && <button type="button" className="b" onClick={() => togglePreview(true)}>Show preview</button>}
         <Link href="/admin/posts" className="b">Cancel</Link>
         {initial?.published && <a href={`/blog/${initial.slug}`} target="_blank" rel="noopener" className="b">View ↗</a>}
@@ -94,7 +94,7 @@ export function PostForm({ initial }: { initial?: Post }) {
             <div className="fld"><label htmlFor="title">Title *</label>
               <input id="title" value={d.title} onChange={(e) => set("title", e.target.value)} style={{ fontSize: "1.2rem", fontWeight: 500 }} placeholder="Article title" required /></div>
             <div className="fld"><label htmlFor="excerpt">Summary</label>
-              <textarea id="excerpt" rows={2} value={d.excerpt} onChange={(e) => set("excerpt", e.target.value)} maxLength={400} style={{ minHeight: 60 }} placeholder="One or two sentences shown on the journal page and in search results." /></div>
+              <textarea id="excerpt" rows={2} value={d.excerpt} onChange={(e) => set("excerpt", e.target.value)} maxLength={400} style={{ minHeight: 60 }} placeholder="One or two sentences shown on the blog page and in search results." /></div>
           </div>
 
           <div className="card pad">

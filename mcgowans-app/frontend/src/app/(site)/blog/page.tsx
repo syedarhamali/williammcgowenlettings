@@ -4,7 +4,7 @@ import { getContent, getPosts } from "@/lib/api";
 import { PageHero } from "@/components/PageHero";
 import { PostCard } from "@/components/Cards";
 
-export const metadata: Metadata = { title: "Journal", description: "News, guides and updates from McGowans for tenants and landlords in North West London." };
+export const metadata: Metadata = { title: "Blog", description: "News, guides and updates from McGowans for tenants and landlords in North West London." };
 
 export default async function Blog({ searchParams }: { searchParams: Promise<{ tag?: string }> }) {
   const { tag } = await searchParams;
@@ -13,7 +13,7 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ t
 
   return (
     <>
-      <PageHero crumb="Journal" hero={c.hero} />
+      <PageHero crumb="Blog" hero={c.hero} />
 
       <section style={{ paddingTop: 70 }}>
         <div className="wrap">

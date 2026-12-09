@@ -29,7 +29,7 @@ export default function PostsAdmin() {
 
   return (
     <>
-      <PageHead title="Journal" sub="Blog posts shown at /blog and on the home page.">
+      <PageHead title="Blog" sub="Posts shown at /blog and on the home page.">
         <Link href="/admin/posts/new" className="b y">+ Write post</Link>
       </PageHead>
       <div className="filters"><input type="text" placeholder="Search posts…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search posts" /></div>

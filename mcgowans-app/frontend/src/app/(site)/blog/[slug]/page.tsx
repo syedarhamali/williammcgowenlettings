@@ -25,7 +25,7 @@ export default async function PostPage({ params }: { params: Params }) {
       <div className="phero" style={{ paddingBottom: p.coverImage ? 130 : 90 }}>
         <div className="wrap">
           <div className="article">
-            <div className="crumbs"><Link href="/">Home</Link> / <Link href="/blog">Journal</Link> / <b>Article</b></div>
+            <div className="crumbs"><Link href="/">Home</Link> / <Link href="/blog">Blog</Link> / <b>Article</b></div>
             <h1>{p.title}</h1>
             {p.excerpt && <p>{p.excerpt}</p>}
             <div className="meta"><span>{fmtDate(p.publishedAt)}</span><span>By {p.author}</span>{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
@@ -50,7 +50,7 @@ export default async function PostPage({ params }: { params: Params }) {
         <section style={{ background: "var(--linen)" }}>
           <div className="wrap">
             <div className="count" style={{ marginBottom: 46 }}>
-              <div><span className="kicker">Keep reading</span><h2 className="h2" style={{ marginTop: 12 }}>More from the journal</h2></div>
+              <div><span className="kicker">Keep reading</span><h2 className="h2" style={{ marginTop: 12 }}>More from the blog</h2></div>
             </div>
             <div className="posts">{p.more.map((m) => <PostCard key={m.id} p={m} />)}</div>
           </div>

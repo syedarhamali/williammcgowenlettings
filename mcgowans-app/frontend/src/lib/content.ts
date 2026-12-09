@@ -135,7 +135,7 @@ export const PAGES: PageDef[] = [
         fields: [t("kicker", "Small label"), t("title", "Heading"),
           { type: "list", key: "companies", label: "Companies", itemLabel: "Company", titleKey: "name", fields: [t("tag", "Small label", "e.g. ~40 properties"), t("name", "Name"), ta("text", "Description")] }],
       },
-      { key: "journal", title: "Journal preview", fields: [t("kicker", "Small label"), t("title", "Heading")] },
+      { key: "journal", title: "Blog preview", fields: [t("kicker", "Small label"), t("title", "Heading")] },
       { key: "cta", title: "Closing call to action", fields: [t("kicker", "Small label"), t("title", "Heading"), t("buttonLabel", "Second button label"), url("buttonLink", "Second button link")] },
     ],
   },
@@ -169,7 +169,7 @@ export const PAGES: PageDef[] = [
     sections: [hero(), { key: "form", title: "Enquiry form", fields: [t("kicker", "Small label"), t("title", "Heading"), t("success", "Thank-you message")] }],
   },
   { key: "rentals", title: "Rentals", path: "/rentals", description: "Banner on the property listings page. Listings themselves are under Properties.", sections: [hero()] },
-  { key: "blog", title: "Journal", path: "/blog", description: "Banner on the journal page. Posts themselves are under Journal.", sections: [hero()] },
+  { key: "blog", title: "Blog", path: "/blog", description: "Banner on the blog page. Posts themselves are under Blog.", sections: [hero()] },
   {
     key: "tenant-fees", title: "Tenant fees", path: "/tenant-fees", description: "Fees, deposits, certificates and downloadable documents.",
     sections: [
@@ -308,7 +308,7 @@ export const DEFAULTS = {
         { tag: "Mixed use", name: "William McGowan Property Investments LLP", text: "Combined residential and commercial premises, from retail to hospitality units." },
       ],
     },
-    journal: { kicker: "The McGowans journal", title: "News & guides" },
+    journal: { kicker: "The McGowans blog", title: "News & guides" },
     cta: { kicker: "Get in touch", title: "Looking for a home, or a team to manage yours?", buttonLabel: "Send an enquiry", buttonLink: "/contact" },
   },
 
@@ -357,7 +357,7 @@ export const DEFAULTS = {
     form: { kicker: "Let's connect", title: "Send us a message", success: "Thank you! Your message has been sent — we respond within 24 hours." },
   },
   rentals: { hero: { title: "Rental properties", text: "Discover quality rental properties across North West London, carefully selected to suit a variety of lifestyles and requirements.", image: U("regent-street-crowds") } },
-  blog: { hero: { title: "The McGowans journal", text: "News, guides and local insight for tenants and landlords across North West London.", image: U("trafalgar-fountain") } },
+  blog: { hero: { title: "The McGowans blog", text: "News, guides and local insight for tenants and landlords across North West London.", image: U("trafalgar-fountain") } },
 
   "tenant-fees": {
     hero: { title: "Tenant fees", text: "Clear, upfront costs with no admin fees — everything you could be asked to pay when renting through McGowans.", image: U("british-museum") },
