@@ -14,6 +14,21 @@ const app = express();
 app.set("trust proxy", 1);
 app.disable("x-powered-by");
 
+// Security headers for API responses and uploaded files. The API only returns
+// JSON, so it never needs to be framed or to load anything.
+// Uploaded files (local dev) only get nosniff, so PDFs still open in the browser.
+app.use((req, res, next) => {
+  res.set({ "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" });
+  if (req.path.startsWith("/api")) {
+    res.set({
+      "X-Frame-Options": "DENY",
+      "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+      "Cross-Origin-Resource-Policy": "same-origin",
+    });
+  }
+  next();
+});
+
 // CORS — only needed if the browser calls the API from another origin. On
 // Vercel and in local dev the website and API share an origin.
 const origins = (process.env.CORS_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
