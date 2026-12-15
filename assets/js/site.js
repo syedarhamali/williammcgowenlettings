@@ -39,7 +39,7 @@
       <div><a href="index.html" class="logo"><img src="${IMG}mcgowans-logo.png" alt="McGowans"></a>
         <p>Real estate specialists in properties around North West London.</p></div>
       <div><h4>Pages</h4><ul>${NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
-      <div><h4>Services</h4><ul><li>JWM HMO Holdings LLP</li><li>WMJH Ltd</li><li>O'Dea Properties</li><li>William McGowan Property Investments LLP</li><li>McGowan Lettings</li></ul></div>
+      <div><h4>Services</h4><ul><li>JWM HMO Properties Limited</li><li>WMJH Ltd</li><li>O'Dea Properties</li><li>William McGowan Property Investments LLP</li><li>McGowan Lettings</li></ul></div>
       <div><h4>Contact information</h4><ul>
         <li><span class="lbl" style="color:rgba(255,255,255,.4)">Email address</span><a href="mailto:${EMAIL}">${EMAIL}</a></li>
         <li><span class="lbl" style="color:rgba(255,255,255,.4)">Our offices</span>300 Neasden Lane, London NW10 0AD</li>

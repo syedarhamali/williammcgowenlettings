@@ -234,7 +234,7 @@ export const DEFAULTS = {
       phone: "0208 450 0845",
       email: "info@williammcgowanlettings.com",
       addressShort: "300 Neasden Lane · London NW10 0AD",
-      addressFull: "William McGowan Lettings Ltd\n300 Neasden Lane\nNeasden, London NW10 0AD\nUnited Kingdom",
+      addressFull: "William McGowan Lettings Limited\n300 Neasden Lane\nNeasden, London NW10 0AD\nUnited Kingdom",
       mapQuery: "300 Neasden Lane, London NW10 0AD",
       facebook: "https://www.facebook.com/profile.php?id=61590482489536",
     },
@@ -242,10 +242,10 @@ export const DEFAULTS = {
     upcomingHours: { from: "2027-01-01", week: weekOf({ closed: true, open: "", close: "" }), notice: "" },
     footer: {
       about: "Real estate specialists in properties around North West London.",
-      services: ["JWM HMO Holdings LLP", "WMJH Ltd", "O'Dea Properties", "William McGowan Property Investments LLP", "McGowan Lettings"].map((text) => ({ text })),
+      services: ["JWM HMO Properties Limited", "WMJH Ltd", "O'Dea Properties", "William McGowan Property Investments LLP", "McGowan Lettings"].map((text) => ({ text })),
       partners: [{ image: "/img/nrla.png", alt: "NRLA members" }, { image: "/img/tpo.jpg", alt: "The Property Ombudsman" }],
     },
-    company: { name: "William McGowan Lettings Ltd", tradingAs: "McGowans", companyNumber: "", icoNumber: "", website: "williammcgowanlettings.com" },
+    company: { name: "William McGowan Lettings Limited", tradingAs: "McGowans", companyNumber: "", icoNumber: "ZB715020", website: "williammcgowanlettings.com" },
   },
 
   home: {
@@ -302,7 +302,7 @@ export const DEFAULTS = {
     group: {
       kicker: "Our portfolio", title: "The McGowans group",
       companies: [
-        { tag: "~40 properties", name: "JWM HMO Holdings LLP", text: "Multiple-occupancy homes let to social housing and private rental applicants." },
+        { tag: "~40 properties", name: "JWM HMO Properties Limited", text: "Multiple-occupancy homes let to social housing and private rental applicants." },
         { tag: "~10 dwellings", name: "WMJH Ltd", text: "Leasehold and freehold tenanted dwellings, with ongoing acquisition plans." },
         { tag: "Managed", name: "O'Dea Properties", text: "A cluster of dwellings owned by Jillian McGowan and managed by our lettings team." },
         { tag: "Mixed use", name: "William McGowan Property Investments LLP", text: "Combined residential and commercial premises, from retail to hospitality units." },
@@ -315,11 +315,11 @@ export const DEFAULTS = {
   about: {
     hero: { title: "Real estate specialists", text: "A family-run property services company, rooted in North West London.", image: U("trafalgar-square") },
     story: {
-      image: U("tower-bridge"), kicker: "Our story", title: "Three decades in the neighbourhood",
+      image: U("mcgowans-office"), kicker: "Our story", title: "Three decades in the neighbourhood",
       text: "William McGowan Lettings Ltd is a well-established, family-run property services company based in North West London. Founded 29 years ago by our Director and Owner, William McGowan, the business has built a reputation for professionalism, integrity and exceptional local expertise.",
     },
     local: {
-      image: U("tottenham"), kicker: "Local expertise", title: "We live where we work",
+      image: U("neasden-station"), kicker: "Local expertise", title: "We live where we work",
       text: "Our sales, lettings and property management team all live within the communities we serve, and have been managing properties — both from our own portfolio and on behalf of other landlords — for over 30 years.\n\nWith a combined industry experience of more than 70 years, we offer unrivalled knowledge of North West London, helping clients make informed property decisions with confidence.",
     },
     why: {
@@ -353,7 +353,7 @@ export const DEFAULTS = {
   },
 
   contact: {
-    hero: { title: "Get in touch", text: "Whether you're looking for a home or a team to look after yours, we'd love to hear from you.", image: U("regent-street-quadrant") },
+    hero: { title: "Get in touch", text: "Whether you're looking for a home or a team to look after yours, we'd love to hear from you.", image: U("mcgowans-office") },
     form: { kicker: "Let's connect", title: "Send us a message", success: "Thank you! Your message has been sent — we respond within 24 hours." },
   },
   rentals: { hero: { title: "Rental properties", text: "Discover quality rental properties across North West London, carefully selected to suit a variety of lifestyles and requirements.", image: U("regent-street-crowds") } },
@@ -390,11 +390,11 @@ export const DEFAULTS = {
     docs: {
       kicker: "Terms, certificates & procedures", title: "You're protected",
       items: [
-        { title: "The Property Ombudsman", text: "We are members of The Property Ombudsman redress scheme. If we can't resolve a complaint, you can refer it to them free of charge.", file: "" },
-        { title: "Client Money Protection", text: "Money we hold on behalf of tenants and landlords is protected by a Client Money Protection scheme.", file: "" },
+        { title: "The Property Ombudsman", text: "We are members of The Property Ombudsman redress scheme (membership number D9383). If we can't resolve a complaint, you can refer it to them free of charge.", file: "/docs/property-ombudsman-certificate.pdf" },
+        { title: "Client Money Protection", text: "Money we hold on behalf of tenants and landlords is covered by the UKALA Total Loss Client Money Protection scheme (UKALA number 177267).", file: "/docs/client-money-protection-certificate.pdf" },
         { title: "Complaints procedure", text: "Our written procedure explains how to raise a complaint and the timescales we work to.", file: "" },
         { title: "NRLA membership", text: "We are members of the National Residential Landlords Association.", file: "" },
-        { title: "ICO registration", text: "We are registered with the Information Commissioner's Office for handling your personal data.", file: "" },
+        { title: "ICO registration", text: "We are registered with the Information Commissioner's Office for handling your personal data (registration reference ZB715020).", file: "/docs/ico-registration-certificate.pdf" },
       ],
     },
     cta: { kicker: "Questions about costs?", title: "We're happy to talk you through it" },
