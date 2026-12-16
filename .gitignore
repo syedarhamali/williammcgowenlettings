@@ -10,9 +10,12 @@ next-env.d.ts
 .env.*
 !.env.example
 
-# Uploaded images (seed images live in backend/seed-images)
-mcgowans-app/backend/uploads/*
-!mcgowans-app/backend/uploads/.gitkeep
+# Uploaded images in local dev (seed images live in backend/seed-images)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Vercel CLI link
+.vercel
 
 # Local / OS
 .DS_Store
