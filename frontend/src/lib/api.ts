@@ -4,6 +4,7 @@ import { unstable_rethrow } from "next/navigation";
 import { cookies } from "next/headers";
 import type { Post, PostDetail, Property, PropertyDetail } from "./types";
 import { DEFAULTS, mergeContent, type ContentKey, type ContentOf } from "./content";
+import { getAgentPost, getAgentPosts, type AgentPostDetail } from "./agentBlog";
 
 // Read at request time: on Vercel, BACKEND_URL is injected at runtime by the service binding.
 const base = () => process.env.BACKEND_URL || "http://localhost:4000";
@@ -29,13 +30,30 @@ export const getProperties = async (q: Record<string, string | undefined> = {}) 
   return (await get<Property[]>(`/api/properties${qs.size ? "?" + qs : ""}`)) ?? [];
 };
 export const getProperty = (slug: string) => get<PropertyDetail>(`/api/properties/${encodeURIComponent(slug)}`);
+const time = (p: Post) => (p.publishedAt ? Date.parse(p.publishedAt) : 0);
+
+/** Blog posts from our admin plus those published in AI Agent, newest first. Our own post wins if both use a slug. */
 export const getPosts = async (q: { limit?: number; tag?: string } = {}) => {
   const qs = new URLSearchParams();
   if (q.limit) qs.set("limit", String(q.limit));
   if (q.tag) qs.set("tag", q.tag);
-  return (await get<Post[]>(`/api/posts${qs.size ? "?" + qs : ""}`)) ?? [];
+  const [own, agent] = await Promise.all([get<Post[]>(`/api/posts${qs.size ? "?" + qs : ""}`), getAgentPosts()]);
+  const ours = own ?? [];
+  const taken = new Set(ours.map((p) => p.slug));
+  const extra = agent.filter((p) => !taken.has(p.slug) && (!q.tag || p.tags.includes(q.tag)));
+  const all = [...ours, ...extra].sort((a, b) => time(b) - time(a));
+  return q.limit ? all.slice(0, q.limit) : all;
 };
-export const getPost = (slug: string) => get<PostDetail>(`/api/posts/${encodeURIComponent(slug)}`);
+
+/** A post from our admin (Markdown in `content`) or, failing that, from AI Agent (clean HTML in `html`). */
+export const getPost = async (slug: string): Promise<(PostDetail & { html?: string }) | null> => {
+  const own = await get<PostDetail>(`/api/posts/${encodeURIComponent(slug)}`);
+  if (own) return own;
+  const agent: AgentPostDetail | null = await getAgentPost(slug);
+  if (!agent) return null;
+  const more = (await getPosts({ limit: 4 })).filter((p) => p.slug !== slug).slice(0, 3);
+  return { ...agent, content: "", more };
+};
 
 /* ---------- Editable content ---------- */
 

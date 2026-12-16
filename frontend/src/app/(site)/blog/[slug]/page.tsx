@@ -37,7 +37,7 @@ export default async function PostPage({ params }: { params: Params }) {
         <div className="wrap">
           <article className="article">
             {p.coverImage && <div className="cover-img"><img className="cover" src={p.coverImage} alt="" /></div>}
-            <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.content) }} />
+            <div className="prose" dangerouslySetInnerHTML={{ __html: p.html ?? renderMarkdown(p.content) }} />
             <div style={{ marginTop: 60, display: "flex", gap: 14, flexWrap: "wrap" }}>
               <Link href="/blog" className="btn">← All articles</Link>
               <Link href="/rentals" className="btn solid">View rentals</Link>
