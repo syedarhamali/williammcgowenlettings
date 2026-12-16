@@ -26,12 +26,14 @@ type AgentPost = {
   published_at?: string | null;
   author?: string | { name?: string } | null;
   tags?: unknown;
+  categories?: unknown;
 };
 
 export type AgentPostDetail = Post & { html: string };
 
 const httpsUrl = (u: unknown) => (typeof u === "string" && /^https:\/\//i.test(u.trim()) ? u.trim() : null);
 const text = (v: unknown, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const strings = (v: unknown) => (Array.isArray(v) ? v.filter((t): t is string => typeof t === "string" && !!t.trim()).map((t) => t.trim().slice(0, 40)).slice(0, 4) : []);
 
 function toPost(p: AgentPost): Post | null {
   const slug = text(p.slug, 200);
@@ -45,7 +47,8 @@ function toPost(p: AgentPost): Post | null {
     excerpt: text(p.excerpt, 400),
     coverImage: httpsUrl(p.featured_image_url),
     author: text(author, 80) || "McGowans",
-    tags: Array.isArray(p.tags) ? p.tags.filter((t): t is string => typeof t === "string").map((t) => t.slice(0, 40)).slice(0, 8) : [],
+    // AI Agent's "tags" are SEO keywords (often 8+); its categories make better blog filters.
+    tags: strings(Array.isArray(p.categories) && p.categories.length ? p.categories : p.tags),
     publishedAt: p.published_at && !isNaN(Date.parse(p.published_at)) ? p.published_at : null,
   };
 }

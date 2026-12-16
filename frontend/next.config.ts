@@ -15,6 +15,13 @@ export const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // AI Agent links to posts as /blog/index.html?slug=… (its static-page format).
+  async redirects() {
+    return [
+      { source: "/blog/index.html", has: [{ type: "query", key: "slug", value: "(?<slug>[A-Za-z0-9-]+)" }], destination: "/blog/:slug", permanent: true },
+      { source: "/blog/index.html", destination: "/blog", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
