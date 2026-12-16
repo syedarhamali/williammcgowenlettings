@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/site";
-import { telOf, type SiteContent } from "@/lib/content";
+import { safeHref, telOf, type SiteContent } from "@/lib/content";
 
 /* ---------- Toast ---------- */
 const ToastCtx = createContext<(msg: string) => void>(() => {});
@@ -106,8 +106,13 @@ export function Footer({ site }: { site: SiteContent }) {
       {partners.length > 0 && (
         <div className="partners"><div className="wrap">
           <span className="kicker">We are partners with</span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {partners.map((p, i) => <img key={i} src={p.image} alt={p.alt} />)}
+          {partners.map((p, i) => {
+            // eslint-disable-next-line @next/next/no-img-element
+            const logo = <img src={p.image} alt={p.alt} title={p.alt} loading="lazy" />;
+            return p.url
+              ? <a key={i} href={safeHref(p.url)} target="_blank" rel="noopener noreferrer" aria-label={`${p.alt} (opens in a new tab)`}>{logo}</a>
+              : <span key={i}>{logo}</span>;
+          })}
         </div></div>
       )}
       <footer><div className="wrap">

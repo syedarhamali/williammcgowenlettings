@@ -268,8 +268,10 @@ section{padding:130px 0}
 
 /* Partners */
 .partners{background:#fff;padding:56px 0;border-top:1px solid var(--linen);border-bottom:1px solid var(--linen)}
-.partners .wrap{display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap}
-.partners img{height:62px;width:auto}
+.partners .wrap{display:flex;align-items:center;justify-content:center;gap:26px 44px;flex-wrap:wrap}
+.partners .kicker{flex-basis:100%;text-align:center}
+.partners img{height:58px;width:auto;display:block}
+.partners a{transition:opacity .2s,transform .2s}.partners a:hover{opacity:.75;transform:translateY(-2px)}
 
 /* Forms */
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}

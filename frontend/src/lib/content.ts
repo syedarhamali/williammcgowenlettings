@@ -84,7 +84,8 @@ export const PAGES: PageDef[] = [
         fields: [
           ta("about", "Short description"),
           { type: "list", key: "services", label: "Services column", itemLabel: "Service", titleKey: "text", fields: [t("text", "Name")] },
-          { type: "list", key: "partners", label: "Partner logos", itemLabel: "Logo", titleKey: "alt", fields: [img("image", "Logo"), t("alt", "Name (for screen readers)")] },
+          { type: "list", key: "partners", label: "Partner logos", itemLabel: "Partner", titleKey: "alt", hint: "Shown above the footer on every page. Each logo links to the partner's website.",
+            fields: [img("image", "Logo"), t("alt", "Partner name"), url("url", "Website link", "e.g. https://www.tpos.co.uk")] },
         ],
       },
       {
@@ -243,7 +244,15 @@ export const DEFAULTS = {
     footer: {
       about: "Real estate specialists in properties around North West London.",
       services: ["JWM HMO Properties Limited", "WMJH Ltd", "O'Dea Properties", "William McGowan Property Investments LLP", "McGowan Lettings"].map((text) => ({ text })),
-      partners: [{ image: "/img/nrla.png", alt: "NRLA members" }, { image: "/img/tpo.jpg", alt: "The Property Ombudsman" }],
+      partners: [
+        { image: "/img/partners/property-ombudsman.webp", alt: "The Property Ombudsman", url: "https://www.tpos.co.uk" },
+        { image: "/img/partners/tsi-approved-code.webp", alt: "Trading Standards Approved Code", url: "https://www.tradingstandards.uk" },
+        { image: "/img/partners/property-redress-scheme.webp", alt: "Property Redress Scheme", url: "https://www.theprs.co.uk" },
+        { image: "/img/partners/ico.webp", alt: "Information Commissioner's Office", url: "https://ico.org.uk" },
+        { image: "/img/partners/london-landlord-accreditation.webp", alt: "London Landlord Accreditation Scheme", url: "https://www.londonlandlords.org.uk" },
+        { image: "/img/partners/ukala.webp", alt: "UKALA — The UK Association of Letting Agents", url: "https://www.ukala.org.uk" },
+        { image: "/img/partners/nrla.webp", alt: "NRLA — National Residential Landlords Association", url: "https://www.nrla.org.uk" },
+      ],
     },
     company: { name: "William McGowan Lettings Limited", tradingAs: "McGowans", companyNumber: "", icoNumber: "ZB715020", website: "williammcgowanlettings.com" },
   },
