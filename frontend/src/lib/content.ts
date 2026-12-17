@@ -324,7 +324,7 @@ export const DEFAULTS = {
   about: {
     hero: { title: "Real estate specialists", text: "A family-run property services company, rooted in North West London.", image: U("trafalgar-square") },
     story: {
-      image: U("mcgowans-office"), kicker: "Our story", title: "Three decades in the neighbourhood",
+      image: U("mcgowans-shopfront"), kicker: "Our story", title: "Three decades in the neighbourhood",
       text: "William McGowan Lettings Ltd is a well-established, family-run property services company based in North West London. Founded 29 years ago by our Director and Owner, William McGowan, the business has built a reputation for professionalism, integrity and exceptional local expertise.",
     },
     local: {
@@ -362,7 +362,7 @@ export const DEFAULTS = {
   },
 
   contact: {
-    hero: { title: "Get in touch", text: "Whether you're looking for a home or a team to look after yours, we'd love to hear from you.", image: U("mcgowans-office") },
+    hero: { title: "Get in touch", text: "Whether you're looking for a home or a team to look after yours, we'd love to hear from you.", image: U("mcgowans-shopfront") },
     form: { kicker: "Let's connect", title: "Send us a message", success: "Thank you! Your message has been sent — we respond within 24 hours." },
   },
   rentals: { hero: { title: "Rental properties", text: "Discover quality rental properties across North West London, carefully selected to suit a variety of lifestyles and requirements.", image: U("regent-street-crowds") } },
