@@ -30,8 +30,8 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
                 <div className="hours">
                   {hourRows(week).map(([d, h]) => <Fragment key={d}><span>{d}</span><span>{h}</span></Fragment>)}
                 </div>
-                {site.hours.holidayNote && <p className="hours-note text-gray-950">{site.hours.holidayNote}</p>}
-                {notice && <p className="hours-notice">{notice}</p>}
+                {site.hours.holidayNote && <p className="hours-note">{site.hours.holidayNote}</p>}
+                {notice && <p className="hours-notice text-gray-950">{notice}</p>}
                 <OpenNow week={week} />
               </div>
               <div><span className="lbl">Email</span><h3 style={{ fontSize: "1.25rem", wordBreak: "break-all" }}><a href={`mailto:${email}`}>{email}</a></h3><p>We respond within 24 hours</p></div>
